@@ -1,762 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server Box — Enterprise Server Hardware, Engineered in Plain Sight</title>
-  <meta name="description" content="Explore Server Box S2 and modular enterprise servers for virtualization, storage, backup, business apps, and AI inference. Compare specifications, configure hardware, and request a sample quote." />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDGE IQ — Edge-AI-Powered Intelligent Retail</title>
+    <meta name="description" content="EDGE IQ is an edge-first intelligent retail management architecture integrating Edge AI, computer vision, IoT, inventory intelligence, shopper analytics, smart shopping and Edge ERP.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            offWhite: '#F5F5F7',
+                            lightGray: '#E5E5EA',
+                            gray: '#86868B',
+                            graphite: '#1D1D1F',
+                            black: '#000000',
+                            blue: '#2997FF',
+                            cyan: '#32ADE6',
+                            green: '#34C759'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" onerror="this.onerror=null; this.href='/public/static/css/style.css';">
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to main content</a>
+<body class="bg-brand-offWhite text-brand-graphite font-sans antialiased overflow-x-hidden selection:bg-brand-gray selection:text-white">
 
-  <!-- 1. NAVIGATION -->
-  <header class="site-nav" id="top">
-    <div class="container site-nav__inner">
-      <a href="#overview" class="brand" aria-label="Server Box home">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="7" fill="#131924" stroke="rgba(255,255,255,0.2)"/>
-          <rect x="6" y="7.5" width="20" height="4.2" rx="1.2" fill="#F2F5F9"/>
-          <circle cx="9.2" cy="9.6" r="1.05" fill="#0066FF"/>
-          <rect x="6" y="13.9" width="20" height="4.2" rx="1.2" fill="#F2F5F9"/>
-          <circle cx="9.2" cy="16" r="1.05" fill="#0066FF"/>
-          <rect x="6" y="20.3" width="20" height="4.2" rx="1.2" fill="#0066FF"/>
-          <circle cx="9.2" cy="22.4" r="1.05" fill="#FFFFFF"/>
-        </svg>
-        <span>Server Box</span>
-      </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#reveal">3D View</a>
-        <a href="#hardware">Hardware</a>
-        <a href="#specs">Specs</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#compare">Compare</a>
-        <a href="#support">Support</a>
-      </nav>
 
-      <div class="nav-actions">
-        <a href="#configure" class="btn btn-ghost-dark btn-sm">Configure</a>
-        <button type="button" class="btn btn-primary btn-sm btn-sales-top" data-open-quote data-intent="sales">Talk to Sales</button>
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
 
-    <div id="mobile-drawer" class="mobile-drawer">
-      <nav aria-label="Mobile navigation">
-        <a href="#reveal">3D Product Reveal</a>
-        <a href="#hardware">Hardware Details</a>
-        <a href="#specs">Specifications</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#compare">Compare &amp; Configure</a>
-        <a href="#support">Support &amp; FAQ</a>
-        <div style="margin-top:1rem;display:grid;gap:0.6rem;">
-          <a href="#configure" class="btn btn-ghost-dark" style="text-align:center;">Configure Server Box</a>
-          <button type="button" class="btn btn-primary" data-open-quote data-intent="sales">Talk to Sales</button>
+            <!-- 3. HERO SECTION -->
+            <section id="overview" class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-brand-white hero-section">
+                <!-- EDGE IQ LOGO & STATEMENT (Starts centered, glides to right on scroll, logo moves up & shrinks as sentence reveals) -->
+                <div class="hero-content absolute inset-0 flex items-center justify-center pointer-events-none z-10 px-4 sm:px-6">
+                    <div class="hero-brand-wrap pointer-events-auto flex flex-col items-center text-center max-w-lg md:max-w-xl">
+                        <h1 class="hero-title flex justify-center items-center">
+                            <img id="hero-logo-img"
+                                 src="{{ url_for('static', filename='images/logo.png') }}"
+                                 onerror="if (!this._retried) { this._retried = 1; this.src = '/public/images/logo.png'; } else if (this._retried === 1) { this._retried = 2; this.src = '/logo.png'; }"
+                                 alt="EDGE IQ"
+                                 class="h-12 sm:h-16 md:h-20 lg:h-24 xl:h-28 w-auto object-contain max-w-[70vw] select-none transform origin-center will-change-transform">
+                        </h1>
+
+                        <!-- Sentence block below the logo in the rotated device frame -->
+                        <div class="hero-statement opacity-0 translate-y-6 mt-6 sm:mt-8 space-y-2 select-none pointer-events-none will-change-[opacity,transform]">
+                            <p class="hero-stmt-1 text-lg sm:text-xl md:text-2xl font-medium text-[#3A3A3C] tracking-tight leading-snug">
+                                Retail doesn't need more data.
+                            </p>
+                            <h2 class="hero-stmt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-black tracking-tight leading-snug">
+                                It needs intelligence.
+                            </h2>
+                            <p class="hero-stmt-3 text-base sm:text-lg md:text-xl font-medium text-[#3A3A3C] tracking-tight leading-snug">
+                                At the place where decisions happen.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3.1 HERO VISUAL (3D DEVICE BOX - Moves to left on scroll) -->
+                <div class="hero-visual absolute inset-0 flex items-center justify-center pointer-events-none z-20 opacity-0">
+                    <div class="w-full max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl relative flex flex-col pointer-events-auto px-4">
+                        <!-- Screen / Canvas Container (16:9 Aspect Ratio) -->
+                        <div class="relative w-full aspect-video bg-transparent flex items-center justify-center">
+                            <!-- Canvas for smooth 60fps frame rendering -->
+                            <canvas id="overview-canvas" class="w-full h-full object-contain block relative z-10"></canvas>
+                            
+                            <!-- Immediate fallback image while JS initializes -->
+                            <img id="overview-fallback-img" src="/public/overview_hd/frame_00.png"
+                                 onerror="this.onerror=null; this.src='/overview_hd/frame_00.png';"
+                                 alt="EDGE IQ Overview"
+                                 class="absolute inset-0 w-full h-full object-contain pointer-events-none z-0">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+
+
+
+            <!-- 7. EDGE IQ ARCHITECTURE -->
+            <section id="architecture-deepdive" class="min-h-screen py-24 sm:py-32 px-4 bg-brand-white flex flex-col items-center justify-center">
+                <div class="max-w-4xl w-full mx-auto relative architecture-stack flex flex-col items-center gap-3 sm:gap-4">
+                    <!-- Layer 1 -->
+                    <div class="w-full layer-card" data-layer="1">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                01 — CUSTOMER INTERACTION
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                QR Shopping • Smart Trolley • Web
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layer 2 -->
+                    <div class="w-full layer-card" data-layer="2">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                02 — IoT & SENSOR LAYER
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                CCTV • ESP32 • Barcode • RFID • Retail Sensors
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layer 3 -->
+                    <div class="w-full layer-card" data-layer="3">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                03 — EDGE AI SERVER
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                Local AI Models • Computer Vision • Event Processing • Recommendations • Device Orchestration
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layer 4 -->
+                    <div class="w-full layer-card" data-layer="4">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                04 — EDGE ERP
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                Inventory • Staff Operations • POS Integration • Alerts • Retail KPIs
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layer 5 -->
+                    <div class="w-full layer-card" data-layer="5">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                05 — RETAIL OPERATIONS
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                Inventory • POS • Marketing • Customer Assistance
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Layer 6 -->
+                    <div class="w-full layer-card" data-layer="6">
+                        <div class="group w-full bg-[#F5F5F7] hover:bg-[#1D1D1F] border border-[#E5E5EA] hover:border-[#1D1D1F] rounded-2xl p-5 sm:p-6 text-center transition-all duration-300 ease-out hover:scale-[1.025] hover:shadow-xl cursor-pointer">
+                            <h4 class="text-base sm:text-lg font-bold tracking-tight text-brand-graphite group-hover:text-white transition-colors duration-200">
+                                06 — OPTIONAL CLOUD
+                            </h4>
+                            <p class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-24 group-hover:opacity-100 group-hover:mt-2 text-sm text-brand-gray group-hover:text-brand-lightGray transition-all duration-300 ease-out font-medium">
+                                Multi-store Synchronization • Centralized Analytics
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. EDGE AI SECTION -->
+            <section id="intelligence" class="min-h-screen py-32 px-4 bg-brand-graphite text-white flex items-center justify-center">
+                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Intelligence happens where the data is born.</h2>
+                        <div class="space-y-4 text-brand-gray text-lg technical-labels">
+                            <p>Computer Vision</p>
+                            <p>People Detection</p>
+                            <p>Product Detection</p>
+                            <p>Shelf Monitoring</p>
+                            <p>Queue Detection</p>
+                            <p>Zone Analytics</p>
+                        </div>
+                    </div>
+                    <div class="h-[60vh] border border-brand-gray/30 rounded-3xl flex flex-col items-center justify-center relative overflow-hidden bg-brand-black/30 backdrop-blur-sm p-6">
+                         <div class="absolute top-6 left-6 z-10 opacity-75 hover:opacity-100 transition-opacity">
+                             <img src="{{ url_for('static', filename='images/logo-white.png') }}" alt="EDGE IQ" class="h-6 w-auto object-contain">
+                         </div>
+                         <div class="flex flex-col items-center justify-center space-y-4 z-10 w-full max-w-xs">
+                             <div class="w-full px-4 py-3 border border-brand-gray/50 rounded-xl text-center text-sm font-medium tracking-wider bg-brand-graphite/80">CAMERA SENSOR</div>
+                             <div class="h-6 w-[1px] bg-gradient-to-b from-brand-gray to-brand-cyan"></div>
+                             <div class="w-full px-4 py-3 border border-brand-cyan/60 rounded-xl text-center text-sm font-medium tracking-wider text-brand-cyan bg-brand-cyan/10 shadow-[0_0_15px_rgba(50,173,230,0.12)]">VISION MODEL (YOLOv8)</div>
+                             <div class="h-6 w-[1px] bg-gradient-to-b from-brand-cyan to-brand-blue"></div>
+                             <div class="w-full px-4 py-3 border border-brand-blue/60 rounded-xl text-center text-sm font-medium tracking-wider text-brand-blue bg-brand-blue/10 shadow-[0_0_15px_rgba(41,151,255,0.12)]">REAL-TIME INFERENCE EVENT</div>
+                             <div class="h-6 w-[1px] bg-gradient-to-b from-brand-blue to-white"></div>
+                             <div class="w-full px-4 py-3 bg-brand-white text-brand-black font-bold tracking-wider rounded-xl text-center text-sm shadow-lg">EDGE DECISION & ACTION</div>
+                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. HARDWARE SECTION -->
+            <section id="technology" class="min-h-screen py-32 px-4 bg-brand-offWhite text-brand-black">
+                 <div class="max-w-7xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Built for the edge.</h2>
+                </div>
+                <div class="max-w-6xl mx-auto relative h-[60vh] flex items-center justify-center">
+                    <div class="w-1/2 h-full border border-dashed border-brand-lightGray rounded-3xl flex items-center justify-center bg-brand-white z-10">
+                        <img src="{{ url_for('static', filename='images/hardware.jpg') }}" alt="Edge Hardware" class="w-full h-full object-cover rounded-3xl opacity-90 transition-transform duration-700 hover:scale-105">
+                    </div>
+                    
+                    <div class="absolute inset-0 pointer-events-none flex items-center justify-center hardware-labels">
+                        <!-- Simulated lines and labels around the center -->
+                        <div class="absolute top-10 left-1/4 transform -translate-x-1/2 text-left bg-white p-4 rounded-xl shadow-sm border border-brand-lightGray hw-label opacity-0 translate-y-4">
+                            <h4 class="font-bold">Arduino UNO Q</h4>
+                            <p class="text-sm text-brand-gray">Local intelligence.</p>
+                        </div>
+                        <div class="absolute bottom-10 right-1/4 transform translate-x-1/2 text-left bg-white p-4 rounded-xl shadow-sm border border-brand-lightGray hw-label opacity-0 translate-y-4">
+                            <h4 class="font-bold">ESP32</h4>
+                            <p class="text-sm text-brand-gray">Connected sensing.</p>
+                        </div>
+                        <div class="absolute top-1/4 right-10 text-left bg-white p-4 rounded-xl shadow-sm border border-brand-lightGray hw-label opacity-0 translate-y-4">
+                            <h4 class="font-bold">CCTV Cameras</h4>
+                            <p class="text-sm text-brand-gray">Visual perception.</p>
+                        </div>
+                        <div class="absolute bottom-1/4 left-10 text-left bg-white p-4 rounded-xl shadow-sm border border-brand-lightGray hw-label opacity-0 translate-y-4">
+                            <h4 class="font-bold">Smart Trolley</h4>
+                            <p class="text-sm text-brand-gray">Connected shopping.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 10. COMPUTER VISION -->
+            <section class="min-h-screen py-32 px-4 bg-brand-white">
+                <div class="max-w-7xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">See the store differently.</h2>
+                </div>
+                <div class="max-w-6xl mx-auto h-[60vh] border border-brand-lightGray bg-brand-offWhite rounded-3xl relative overflow-hidden flex items-center justify-center">
+                    <img src="{{ url_for('static', filename='images/computer-vision.png') }}" alt="Computer Vision" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-darken filter grayscale-[30%]">
+                    
+                    <!-- Bounding box animations -->
+                    <div class="absolute border-2 border-brand-blue rounded-md w-32 h-64 top-1/4 left-1/4 animate-pulse opacity-50 flex items-start justify-start p-1 cv-box">
+                        <span class="text-[10px] font-mono text-brand-blue bg-brand-blue/10 px-1">PEOPLE 98%</span>
+                    </div>
+                    <div class="absolute border-2 border-brand-green rounded-md w-16 h-16 bottom-1/4 right-1/3 animate-pulse opacity-50 flex items-start justify-start p-1 cv-box delay-100">
+                        <span class="text-[10px] font-mono text-brand-green bg-brand-green/10 px-1">PRODUCT</span>
+                    </div>
+                </div>
+                
+                <div class="max-w-5xl mx-auto mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-brand-gray font-medium text-lg cv-capabilities">
+                    <div class="opacity-0 translate-y-4">Footfall</div>
+                    <div class="opacity-0 translate-y-4">Zone Visitors</div>
+                    <div class="opacity-0 translate-y-4">Dwell Time</div>
+                    <div class="opacity-0 translate-y-4">Movement</div>
+                    <div class="opacity-0 translate-y-4">Heatmaps</div>
+                    <div class="opacity-0 translate-y-4">Promotional-Zone Visits</div>
+                    <div class="opacity-0 translate-y-4">Queue Length</div>
+                    <div class="opacity-0 translate-y-4">Checkout Occupancy</div>
+                </div>
+            </section>
+
+            <!-- 11. INVENTORY INTELLIGENCE -->
+            <section id="operations" class="min-h-screen py-32 px-4 bg-brand-graphite text-white flex flex-col justify-center">
+                <div class="max-w-7xl mx-auto w-full">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-24 text-center">Know what is on the shelf.</h2>
+                    
+                    <div class="flex flex-col items-center justify-center space-y-8 mb-24 font-mono text-brand-gray text-sm md:text-base">
+                        <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                            <span>CCTV</span> <span class="text-brand-white">+</span>
+                            <span>BARCODE</span> <span class="text-brand-white">+</span>
+                            <span>RFID</span> <span class="text-brand-white">+</span>
+                            <span>POS</span> <span class="text-brand-white">+</span>
+                            <span>INVENTORY DATA</span>
+                        </div>
+                        <div class="text-2xl text-brand-white">↓</div>
+                        <div class="text-xl font-bold text-brand-cyan tracking-widest text-center">REAL-TIME INVENTORY INTELLIGENCE</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-center text-lg">
+                        <div>
+                            <h3 class="text-brand-cyan font-semibold text-2xl mb-4">FEFO</h3>
+                            <p class="text-brand-gray">First Expire, First Out. Automated monitoring of shelf life.</p>
+                        </div>
+                        <div class="text-brand-lightGray space-y-2">
+                            <p>Real-time stock monitoring</p>
+                            <p>Low-stock detection</p>
+                            <p>Out-of-stock detection</p>
+                            <p>Shelf availability</p>
+                        </div>
+                        <div class="text-brand-lightGray space-y-2">
+                            <p>Replenishment alerts</p>
+                            <p>Planogram compliance</p>
+                            <p>Product placement monitoring</p>
+                            <p>Physical-vs-digital validation</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. SHOPPER ANALYTICS -->
+            <section class="min-h-screen py-32 px-4 bg-brand-offWhite">
+                <div class="max-w-7xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-brand-black">Understand movement, not identities.</h2>
+                </div>
+                
+                <div class="max-w-5xl mx-auto h-[50vh] bg-white rounded-3xl border border-brand-lightGray relative overflow-hidden flex items-center justify-center mb-16 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/store-heatmap.png') }}" alt="Store Heatmap" class="absolute inset-0 w-full h-full object-cover opacity-50 filter hue-rotate-[220deg] mix-blend-multiply">
+                    <!-- Abstract dots animation -->
+                    <div class="absolute w-3 h-3 bg-brand-blue rounded-full blur-[2px] opacity-70 animate-[ping_3s_infinite] top-1/3 left-1/4"></div>
+                    <div class="absolute w-4 h-4 bg-brand-cyan rounded-full blur-[2px] opacity-50 animate-[ping_4s_infinite] top-1/2 right-1/3"></div>
+                    <div class="absolute w-2 h-2 bg-brand-blue rounded-full blur-[1px] opacity-80 animate-[ping_2s_infinite] bottom-1/4 left-1/2"></div>
+                </div>
+                
+                <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-6 text-brand-gray font-medium tracking-wide">
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">FOOTFALL</span>
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">ZONE VISITORS</span>
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">DWELL TIME</span>
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">PEAK TRAFFIC</span>
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">MOVEMENT</span>
+                    <span class="px-4 py-2 border border-brand-lightGray rounded-full">HEATMAPS</span>
+                </div>
+            </section>
+
+
+            <!-- 13. QUEUE INTELLIGENCE -->
+            <section class="min-h-screen py-32 px-4 bg-brand-white">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Don't wait for the queue to become a problem.</h2>
+                        
+                        <div class="space-y-4 font-mono text-sm text-brand-gray mb-12">
+                            <div class="flex items-center gap-4"><span class="w-8 h-8 rounded-full bg-brand-lightGray flex items-center justify-center text-xs">1</span> CCTV</div>
+                            <div class="ml-4 text-brand-lightGray">↓</div>
+                            <div class="flex items-center gap-4"><span class="w-8 h-8 rounded-full bg-brand-lightGray flex items-center justify-center text-xs">2</span> CUSTOMER DETECTION</div>
+                            <div class="ml-4 text-brand-lightGray">↓</div>
+                            <div class="flex items-center gap-4"><span class="w-8 h-8 rounded-full bg-brand-lightGray flex items-center justify-center text-xs">3</span> QUEUE ESTIMATION</div>
+                            <div class="ml-4 text-brand-lightGray">↓</div>
+                            <div class="flex items-center gap-4"><span class="w-8 h-8 rounded-full bg-brand-lightGray flex items-center justify-center text-xs text-brand-black bg-brand-cyan/20">4</span> CONGESTION PREDICTION</div>
+                            <div class="ml-4 text-brand-lightGray">↓</div>
+                            <div class="flex items-center gap-4"><span class="w-8 h-8 rounded-full bg-brand-black flex items-center justify-center text-xs text-white">5</span> STAFF ACTION</div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 h-[60vh] bg-brand-offWhite rounded-3xl border border-brand-lightGray flex flex-col items-center justify-center relative shadow-inner overflow-hidden">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center space-y-4 z-10 queue-alert opacity-0 transform translate-y-4">
+                            <div class="bg-red-500 text-white px-6 py-2 rounded-full font-bold tracking-widest text-sm animate-pulse">STAFF ALERT</div>
+                            <div class="text-xl font-medium text-brand-black text-center px-4 bg-white/80 backdrop-blur rounded-lg py-2">OPEN ADDITIONAL BILLING COUNTER</div>
+                        </div>
+                        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-brand-lightGray/50 to-transparent"></div>
+                        <img src="{{ url_for('static', filename='images/queue-viz.png') }}" alt="Queue Visualization" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-darken filter grayscale-[50%] z-0">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. SMART SHOPPING -->
+            <section id="shopping" class="min-h-screen py-32 px-4 bg-brand-graphite text-white overflow-hidden">
+                <div class="max-w-7xl mx-auto text-center mb-24">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Shopping, without friction.</h2>
+                </div>
+                
+                <div class="flex flex-col md:flex-row gap-8 max-w-7xl mx-auto h-[70vh]">
+                    <!-- QR Shopping -->
+                    <div class="flex-1 bg-brand-black rounded-3xl p-8 flex flex-col relative border border-brand-gray/30 group hover:border-brand-gray/60 transition-colors">
+                        <h3 class="text-2xl font-semibold mb-8">QR SHOPPING</h3>
+                        <div class="flex-1 border border-dashed border-brand-gray/30 rounded-xl flex items-center justify-center mb-8 relative overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/qr-shopping.jpg') }}" alt="QR Shopping" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 hover:scale-105 z-0">
+                        </div>
+                        <div class="flex justify-between text-xs font-mono text-brand-gray">
+                            <span>Store QR</span> <span>→</span>
+                            <span>Web Portal</span> <span>→</span>
+                            <span>Scan</span> <span>→</span>
+                            <span class="text-brand-cyan">Checkout</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Smart Trolley -->
+                    <div class="flex-1 bg-brand-black rounded-3xl p-8 flex flex-col relative border border-brand-gray/30 group hover:border-brand-gray/60 transition-colors">
+                        <h3 class="text-2xl font-semibold mb-8">SMART TROLLEY</h3>
+                        <div class="flex-1 border border-dashed border-brand-gray/30 rounded-xl flex items-center justify-center mb-8 relative overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/smart-trolley.jpg') }}" alt="Smart Trolley" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 hover:scale-105 z-0">
+                        </div>
+                        <div class="flex justify-between text-xs font-mono text-brand-gray">
+                            <span>Product Scan</span> <span>→</span>
+                            <span>Cart Update</span> <span>→</span>
+                            <span>Bill Gen</span> <span>→</span>
+                            <span class="text-brand-blue">Payment</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. EDGE ERP -->
+            <section class="min-h-[150vh] py-32 px-4 bg-brand-offWhite relative">
+                <div class="sticky top-1/4 max-w-5xl mx-auto text-center z-10 mb-32">
+                    <h2 class="text-4xl md:text-7xl font-bold tracking-tight text-brand-black">AI sees. ERP decides.</h2>
+                </div>
+                
+                <div class="max-w-4xl mx-auto relative mt-[30vh]">
+                    <div class="flex flex-col items-center space-y-12 erp-flow">
+                        <div class="px-8 py-4 bg-brand-white border border-brand-lightGray rounded-xl shadow-sm text-lg font-medium">LOW STOCK DETECTED</div>
+                        <div class="h-16 w-[1px] bg-brand-gray/30"></div>
+                        <div class="px-8 py-4 bg-brand-white border border-brand-lightGray rounded-xl shadow-sm text-lg font-medium">Inventory + Sales Evaluated</div>
+                        <div class="h-16 w-[1px] bg-brand-gray/30"></div>
+                        <div class="px-8 py-4 bg-brand-black text-white rounded-xl shadow-md text-lg font-medium">Replenishment Priority</div>
+                        <div class="h-16 w-[1px] bg-brand-gray/30"></div>
+                        <div class="px-8 py-4 bg-brand-white border border-brand-lightGray rounded-xl shadow-sm text-lg font-medium">Staff Notification</div>
+                        <div class="h-16 w-[1px] bg-brand-gray/30"></div>
+                        <div class="px-8 py-4 bg-brand-white border-2 border-brand-green/50 text-brand-green rounded-xl shadow-sm text-lg font-bold tracking-wide">STOCK REPLENISHED</div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 16. RECOMMENDATION ENGINE -->
+            <section class="min-h-screen py-32 px-4 bg-brand-white">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Right product.<br>Right context.<br>Right moment.</h2>
+                        <div class="space-y-6 text-brand-gray text-lg">
+                            <p>The recommendation engine doesn't just look at what a customer wants. It looks at what the store can actually deliver.</p>
+                            <p>Unavailable or critically low-stock products are intelligently suppressed.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 bg-brand-offWhite rounded-3xl p-8 border border-brand-lightGray font-mono text-sm">
+                        <div class="space-y-4 mb-8 text-brand-gray">
+                            <div>+ Customer Behaviour</div>
+                            <div>+ Cart Contents</div>
+                            <div>+ Product Relationships</div>
+                            <div>+ Inventory Availability</div>
+                            <div>+ Store Activity</div>
+                        </div>
+                        <div class="border-t border-brand-lightGray pt-8 space-y-4">
+                            <div class="text-center font-bold text-brand-black tracking-widest">↓ RECOMMENDATION ENGINE</div>
+                            <div class="text-center font-bold text-brand-black tracking-widest">↓ INVENTORY CHECK</div>
+                            <div class="flex justify-center gap-4 pt-4">
+                                <span class="px-4 py-2 bg-brand-green/10 text-brand-green rounded border border-brand-green/30">PROMOTE</span>
+                                <span class="px-4 py-2 bg-red-100 text-red-600 rounded border border-red-200">SUPPRESS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 17. CUSTOMER ASSISTANCE -->
+            <section class="min-h-[80vh] py-32 px-4 bg-brand-graphite text-white flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+                <div class="max-w-4xl mx-auto text-center z-10">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-16">Help before they have to ask.</h2>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-sm md:text-base font-medium text-brand-lightGray">
+                        <div class="px-4 py-2 border border-brand-gray/30 rounded-full">Customer enters zone</div>
+                        <div class="hidden md:block">→</div>
+                        <div class="px-4 py-2 border border-brand-gray/30 rounded-full">High dwell time</div>
+                        <div class="hidden md:block">→</div>
+                        <div class="px-4 py-2 border border-brand-gray/30 rounded-full">Edge event</div>
+                        <div class="hidden md:block">→</div>
+                        <div class="px-4 py-2 bg-white text-brand-black rounded-full shadow-[0_0_15px_rgba(255,255,255,0.3)]">Staff notification</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18. OFFLINE-FIRST ARCHITECTURE -->
+            <section class="min-h-screen py-32 px-4 bg-brand-white">
+                <div class="max-w-7xl mx-auto text-center mb-24">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">The store keeps thinking.</h2>
+                    <p class="text-xl text-brand-gray mt-6 max-w-2xl mx-auto">The cloud is not the center. The edge remains the primary intelligence layer.</p>
+                </div>
+                
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-brand-offWhite p-8 rounded-2xl border border-brand-lightGray flex flex-col justify-between">
+                        <h4 class="font-bold mb-8 text-lg">NORMAL CONNECTIVITY</h4>
+                        <div class="font-mono text-sm space-y-4 text-brand-gray">
+                            <div>EDGE</div>
+                            <div>→ PROCESS</div>
+                            <div>→ DECIDE</div>
+                            <div class="text-brand-blue font-semibold">→ CLOUD SYNC</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-brand-black text-white p-8 rounded-2xl shadow-xl transform md:-translate-y-4 flex flex-col justify-between border border-red-500/30 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-red-500"></div>
+                        <h4 class="font-bold mb-8 text-lg">CONNECTIVITY LOSS</h4>
+                        <div class="font-mono text-sm space-y-4 text-brand-lightGray">
+                            <div>EDGE</div>
+                            <div>→ PROCESS</div>
+                            <div>→ DECIDE</div>
+                            <div class="text-white font-bold bg-white/10 inline-block px-2 py-1 rounded">→ LOCAL ACTION</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-brand-offWhite p-8 rounded-2xl border border-brand-lightGray flex flex-col justify-between">
+                        <h4 class="font-bold mb-8 text-lg">CONNECTION RESTORED</h4>
+                        <div class="font-mono text-sm space-y-4 text-brand-gray">
+                            <div>LOCAL BUFFER</div>
+                            <div class="text-brand-blue font-semibold">→ CLOUD SYNCHRONIZATION</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 19. PRIVACY -->
+            <section class="min-h-screen py-32 px-4 bg-brand-graphite text-white flex items-center justify-center relative overflow-hidden">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 w-full">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Intelligence without unnecessary data movement.</h2>
+                        <p class="text-xl text-brand-gray mb-12">Raw visual information preferably remains local while higher-level events can be transmitted.</p>
+                        
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <span class="px-4 py-2 bg-brand-white/10 rounded-full border border-brand-gray/30">Person Count</span>
+                            <span class="px-4 py-2 bg-brand-white/10 rounded-full border border-brand-gray/30">Zone Occupancy</span>
+                            <span class="px-4 py-2 bg-brand-white/10 rounded-full border border-brand-gray/30">Queue Length</span>
+                            <span class="px-4 py-2 bg-brand-white/10 rounded-full border border-brand-gray/30">Dwell Time</span>
+                            <span class="px-4 py-2 bg-brand-white/10 rounded-full border border-brand-gray/30">Stock Conditions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 flex flex-col items-center justify-center space-y-6 font-mono text-sm tracking-widest text-brand-gray privacy-flow">
+                        <div class="p-4 border border-brand-gray/30 rounded-full w-24 h-24 flex items-center justify-center bg-brand-black z-10 relative">
+                            <!-- Subtle Lock Motif -->
+                            <svg class="w-8 h-8 text-brand-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <div class="h-12 w-[1px] bg-brand-gray/30"></div>
+                        <div class="text-brand-lightGray">CAMERA</div>
+                        <div class="h-12 w-[1px] bg-brand-gray/30"></div>
+                        <div class="text-brand-white font-bold bg-white/10 px-6 py-2 rounded">LOCAL EDGE AI</div>
+                        <div class="h-12 w-[1px] bg-brand-gray/30"></div>
+                        <div class="text-brand-cyan">ANONYMOUS EVENTS</div>
+                        <div class="h-12 w-[1px] bg-brand-gray/30"></div>
+                        <div class="text-brand-blue">RETAIL INSIGHTS</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20. COMMUNICATION ARCHITECTURE & 21. DATA ARCHITECTURE -->
+            <section class="py-32 px-4 bg-brand-white">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24">
+                    <!-- Comm Architecture -->
+                    <div>
+                        <h3 class="text-2xl font-bold tracking-tight mb-12">Communication Architecture</h3>
+                        <div class="space-y-8 font-mono text-sm text-brand-gray">
+                            <div class="flex justify-between items-center border-b border-brand-lightGray pb-4">
+                                <span>ESP32</span> <span class="text-xs">→ MQTT →</span> <span class="text-brand-black font-semibold">EDGE</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-brand-lightGray pb-4">
+                                <span>POS / ERP</span> <span class="text-xs">→ REST APIs →</span> <span class="text-brand-black font-semibold">EDGE ERP</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-brand-lightGray pb-4">
+                                <span>EDGE</span> <span class="text-xs">→ WebSockets →</span> <span class="text-brand-black font-semibold">Dashboard</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-brand-lightGray pb-4">
+                                <span>EDGE</span> <span class="text-xs">→ Cloud Sync →</span> <span class="text-brand-black font-semibold">Central Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Architecture -->
+                    <div>
+                        <h3 class="text-2xl font-bold tracking-tight mb-12">One intelligence layer.<br>One operational picture.</h3>
+                        <div class="bg-brand-offWhite p-8 rounded-3xl border border-brand-lightGray h-full flex flex-col justify-between">
+                            <div class="grid grid-cols-2 gap-4 text-xs font-mono text-brand-gray mb-8">
+                                <div>Product Information</div>
+                                <div>Inventory State</div>
+                                <div>Transaction Data</div>
+                                <div>AI Events</div>
+                                <div>Analytics</div>
+                                <div>System Logs</div>
+                                <div>AI Models</div>
+                                <div>Offline Event Buffers</div>
+                            </div>
+                            <div class="text-center pt-8 border-t border-brand-lightGray">
+                                <div class="text-xl font-bold tracking-widest text-brand-black">LOCAL POSTGRESQL DATABASE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 22. CLOSED LOOP -->
+            <section class="min-h-[120vh] bg-brand-black text-white flex flex-col items-center justify-center relative overflow-hidden closed-loop-section py-32">
+                <div class="z-10 max-w-4xl mx-auto text-center flex flex-col items-center space-y-8 font-bold text-5xl md:text-8xl tracking-tighter closed-loop-container relative">
+                    <div class="cl-word opacity-50">SENSE</div>
+                    <div class="cl-arrow text-3xl md:text-5xl text-brand-gray/50">↓</div>
+                    <div class="cl-word opacity-50">UNDERSTAND</div>
+                    <div class="cl-arrow text-3xl md:text-5xl text-brand-gray/50">↓</div>
+                    <div class="cl-word opacity-50">DECIDE</div>
+                    <div class="cl-arrow text-3xl md:text-5xl text-brand-gray/50">↓</div>
+                    <div class="cl-word opacity-50 text-brand-cyan">ACT</div>
+                    <div class="cl-arrow text-3xl md:text-5xl text-brand-gray/50">↓</div>
+                    <div class="cl-word opacity-50">MEASURE</div>
+                    
+                    <!-- Loop visual SVG -->
+                    <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[120%] -z-10 pointer-events-none opacity-20 hidden md:block cl-loop-svg" viewBox="0 0 500 800" fill="none">
+                        <path d="M 250,50 C 450,50 450,750 250,750 C 50,750 50,50 250,50" stroke="url(#gradient)" stroke-width="2" stroke-dasharray="10 10"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#32ADE6" />
+                                <stop offset="100%" stop-color="#2997FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                
+                <p class="mt-32 text-xl md:text-2xl font-light text-brand-gray tracking-wide text-center max-w-2xl px-4 cl-subtext opacity-0">From passive monitoring to operational intelligence.</p>
+            </section>
+
+            <!-- 23. TECHNICAL ADVANTAGES -->
+            <section class="py-32 px-4 bg-brand-offWhite">
+                <div class="max-w-7xl mx-auto mb-24">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-brand-black text-center mb-4">Designed for the real world.</h2>
+                    <p class="text-center text-sm font-semibold tracking-widest text-brand-gray uppercase">Expected architectural advantages</p>
+                </div>
+                
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Reduced Cloud Dependency</h4>
+                        <p class="text-brand-gray text-sm">Maintains core operations without constant internet connection.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Potentially Lower Decision Latency</h4>
+                        <p class="text-brand-gray text-sm">Processing at the edge can enable real-time local responses.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Reduced Raw-Data Transmission</h4>
+                        <p class="text-brand-gray text-sm">Only lightweight events are transmitted instead of heavy video streams.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Offline Resilience</h4>
+                        <p class="text-brand-gray text-sm">Local caching and decision-making ensure store functions during outages.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Modular Deployment</h4>
+                        <p class="text-brand-gray text-sm">Architecture designed to scale from single zones to full store rollouts.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Unified Retail Intelligence</h4>
+                        <p class="text-brand-gray text-sm">Integrates previously isolated silos (cameras, POS, RFID) into one picture.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-brand-lightGray lg:col-span-3">
+                        <h4 class="font-bold text-lg mb-4 text-brand-black">Scalability</h4>
+                        <p class="text-brand-gray text-sm max-w-2xl">Can potentially scale across multiple store locations through lightweight event synchronization.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 24. FEASIBILITY -->
+            <section class="py-32 px-4 bg-brand-white border-t border-brand-lightGray">
+                <div class="max-w-7xl mx-auto">
+                    <h3 class="text-2xl font-bold tracking-tight mb-12 text-center">Engineering Considerations</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-sm text-brand-gray font-mono">
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-brand-black mb-6">Computer Vision</h5>
+                            <p>Camera placement</p>
+                            <p>Lighting conditions</p>
+                            <p>Occlusion handling</p>
+                            <p>Product arrangement</p>
+                            <p>Model selection</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-brand-black mb-6">RFID</h5>
+                            <p>Tag placement</p>
+                            <p>Reader configuration</p>
+                            <p>Product materials</p>
+                            <p>Store layout interference</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-brand-black mb-6">Edge AI</h5>
+                            <p>Compute limits</p>
+                            <p>Memory constraints</p>
+                            <p>Thermal management</p>
+                            <p>Power consumption</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-brand-black mb-6">Integration</h5>
+                            <p>POS APIs</p>
+                            <p>Legacy ERP syncing</p>
+                            <p>Database synchronization</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-brand-black mb-6">Smart Trolley</h5>
+                            <p>Wireless comms</p>
+                            <p>Scanning reliability</p>
+                            <p>Battery life</p>
+                            <p>User interaction</p>
+                            <p>Billing integration</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 25. FUTURE -->
+            <section id="future" class="min-h-screen py-32 px-4 bg-brand-graphite text-white overflow-hidden relative future-section">
+                <div class="max-w-7xl mx-auto text-center relative z-10">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-24 max-w-4xl mx-auto">From one intelligent store to an intelligent retail network.</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto text-brand-lightGray text-lg mb-32 future-list">
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Advanced demand forecasting</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Predictive stock-out detection</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Advanced planogram intelligence</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Multi-store inventory transfer</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Online delivery integration</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Customer loyalty programs</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Personalized marketing</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Autonomous smart trolleys</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Centralized multi-store intelligence</p>
+                        <p class="opacity-0 translate-y-4 border-l border-brand-gray/30 pl-4">Advanced predictive analytics</p>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 text-xl md:text-2xl font-bold tracking-widest text-brand-gray network-expansion">
+                        <span class="text-white">ONE STORE</span>
+                        <span class="hidden md:block">→</span>
+                        <span class="text-white opacity-60">MULTIPLE STORES</span>
+                        <span class="hidden md:block">→</span>
+                        <span class="text-brand-cyan">RETAIL INTELLIGENCE NETWORK</span>
+                    </div>
+                </div>
+                <!-- Subtle background network visualization placeholder -->
+                <div class="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-cyan via-transparent to-transparent"></div>
+            </section>
+
+
+            <!-- 26. RESEARCH STATUS -->
+            <section class="py-32 px-4 bg-brand-offWhite text-brand-black">
+                <div class="max-w-4xl mx-auto border border-brand-lightGray rounded-3xl p-12 bg-white relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-gray"></div>
+                    <h3 class="text-2xl font-bold tracking-tight mb-8">Research Status</h3>
+                    <p class="text-xl font-medium mb-12">EDGE IQ is currently a proposed-system architecture.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 mb-12">
+                        <div class="flex-1 p-6 bg-brand-offWhite rounded-xl border border-brand-lightGray">
+                            <h5 class="text-xs font-bold tracking-widest text-brand-gray mb-2">CURRENT</h5>
+                            <p class="font-medium">Architecture + Proposed System</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-white rounded-xl border border-brand-lightGray opacity-60">
+                            <h5 class="text-xs font-bold tracking-widest text-brand-gray mb-2">NEXT</h5>
+                            <p class="font-medium">Prototype Implementation</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-white rounded-xl border border-brand-lightGray opacity-40">
+                            <h5 class="text-xs font-bold tracking-widest text-brand-gray mb-2">THEN</h5>
+                            <p class="font-medium">Experimental Validation</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 class="text-sm font-bold tracking-widest text-brand-gray mb-4">METRICS TO EVALUATE IN FUTURE</h5>
+                        <div class="flex flex-wrap gap-4 text-sm font-mono">
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">AI performance</span>
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">System latency</span>
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">Resource utilization</span>
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">Inventory detection</span>
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">Queue detection</span>
+                            <span class="px-3 py-1 bg-brand-lightGray/50 rounded">Operational benefits</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 27. FINAL SECTION -->
+            <section class="min-h-screen bg-brand-white flex flex-col items-center justify-center py-32 px-4 relative final-section">
+                <div class="text-center max-w-4xl mx-auto z-10">
+                    <div class="text-4xl md:text-7xl font-bold tracking-tight mb-16 h-32 relative flex items-center justify-center">
+                        <span class="absolute final-text-1 opacity-100">Retail is physical.</span>
+                        <span class="absolute final-text-2 opacity-0">Intelligence doesn't have to be.</span>
+                    </div>
+                    
+                    <div class="final-brand opacity-0 transform translate-y-8 flex flex-col items-center">
+                        <img src="{{ url_for('static', filename='images/logo-full.png') }}" alt="EDGE IQ" class="h-16 md:h-24 w-auto object-contain mb-8 mx-auto hover:scale-105 transition-transform duration-500">
+                        <p class="text-xl md:text-2xl font-light text-brand-gray tracking-widest mb-16 text-center">Sense → Understand → Decide → Act → Measure</p>
+                        
+                        <div class="mb-16">
+                            <p class="font-medium text-brand-black">Team INVictus</p>
+                            <p class="text-brand-gray">Vidyavardhaka College of Engineering</p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a href="#overview" class="px-8 py-4 bg-brand-black text-white rounded-full text-sm font-bold tracking-wider hover:bg-brand-graphite transition-all w-full sm:w-auto">EXPLORE THE ARCHITECTURE</a>
+                            <a href="#" class="px-8 py-4 bg-brand-lightGray text-brand-black rounded-full text-sm font-bold tracking-wider hover:bg-gray-300 transition-all w-full sm:w-auto">READ THE RESEARCH PAPER</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </div>
-      </nav>
-    </div>
-  </header>
+    </main>
 
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <main id="main">
-    <!-- 2. HERO -->
-    <section id="overview" class="hero">
-      <div class="container hero__copy">
-        <div class="hero__badge">Server Box S2 &middot; Flagship 2U Platform &middot; Sample Launch Catalog</div>
-        <h1 class="hero__title">Built for uptime.<br />Engineered in plain sight.</h1>
-        <p class="hero__subtitle">
-          Precision rackmount, storage, AI, and quiet office servers with transparent specifications, validated configurations, and zero hidden lock-in.
-        </p>
-        <div class="hero__actions">
-          <a href="#compare" class="btn btn-primary btn-lg">Explore Servers</a>
-          <button type="button" class="btn btn-ghost-dark btn-lg" data-open-quote data-intent="sales">Talk to Sales</button>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="hero__stage">
-          <img
-            id="hero-server-img"
-            src="{{ url_for('static', filename='images/serverbox/sb-s2-hero.jpg') }}"
-            alt="Server Box S2 flagship 2U enterprise rackmount server with machined silver handles, 12 matte-black drive bays, and subtle cobalt status LEDs"
-          />
-        </div>
-
-        <div class="hero__metrics">
-          <div>
-            <span class="hero__metric-val">2U Rackmount</span>
-            <span class="hero__metric-label">Anodized graphite chassis</span>
-          </div>
-          <div>
-            <span class="hero__metric-val">Up to 128 Cores</span>
-            <span class="hero__metric-label">Dual AMD EPYC (sample spec)</span>
-          </div>
-          <div>
-            <span class="hero__metric-val">1.5 TB ECC DDR5</span>
-            <span class="hero__metric-label">24 channels / 24 slots</span>
-          </div>
-          <div>
-            <span class="hero__metric-val">12 Hot-Swap Bays</span>
-            <span class="hero__metric-label">Plus dual rear OS NVMe</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. CINEMATIC 3D SCROLL REVEAL -->
-    <section id="reveal" class="reveal-section" aria-label="Interactive 3D Server Box S2 reveal">
-      <div class="reveal-sticky">
-        <div class="container reveal-top">
-          <div class="reveal-copy" aria-live="polite">
-            <div class="reveal-copy__step" id="reveal-step">01 / 05 &middot; Chassis Design</div>
-            <h2 class="reveal-copy__title" id="reveal-title">A 2U chassis built for decades in the rack.</h2>
-            <p class="reveal-copy__desc" id="reveal-desc">
-              Bead-blasted graphite steel, machined silver rack ears, and balanced tool-less service clearances make routine maintenance fast.
-            </p>
-          </div>
-          <div class="reveal-controls">
-            <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-explode-lid" aria-pressed="false">Explode Top Lid</button>
-            <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-reset-orbit" hidden>Resume Scroll Angle</button>
-          </div>
-        </div>
-
-        <!-- True CSS 3D Interactive Chassis -->
-        <div class="sb3d-viewport" id="sb3d-viewport" tabindex="0" role="application" aria-label="3D interactive Server Box S2 viewer. Drag horizontally or vertically to rotate, or use Left and Right arrow keys to change inspection angle.">
-          <div class="sb3d-shadow" id="sb3d-shadow" aria-hidden="true"></div>
-          <div class="sb3d-chassis" id="sb3d-chassis">
-            <!-- Front Bezel -->
-            <div class="sb3d-face sb3d-face--front">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-front-tex.jpg') }}" alt="Front bezel of Server Box S2 showing 12 hot-swap drive bays" />
-            </div>
-            <!-- Rear I/O -->
-            <div class="sb3d-face sb3d-face--back">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-rear-tex.jpg') }}" alt="Rear panel showing dual PSUs, IPMI, SFP28 ports, and PCIe slots" />
-            </div>
-            <!-- Right Side Rail -->
-            <div class="sb3d-face sb3d-face--right">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-side.svg') }}" alt="" />
-            </div>
-            <!-- Left Side Rail -->
-            <div class="sb3d-face sb3d-face--left">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-side.svg') }}" alt="" style="transform:scaleX(-1);" />
-            </div>
-            <!-- Interior Cooling & Dual-Socket Deck -->
-            <div class="sb3d-face sb3d-face--interior">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-internals-tex.jpg') }}" alt="Open interior showing 6 cooling fans, dual heatsinks, and DDR5 memory banks" />
-              <div class="sb3d-airflow" aria-hidden="true"></div>
-            </div>
-            <!-- Animated Lifting Top Cover -->
-            <div class="sb3d-face sb3d-face--lid" id="sb3d-lid">
-              <div class="sb3d-lid-mark">
-                <span></span>
-                <span>SERVER BOX S2</span>
-              </div>
-            </div>
-            <!-- Bottom Base -->
-            <div class="sb3d-face sb3d-face--bottom"></div>
-          </div>
-        </div>
-
-        <!-- Reduced-Motion / Static Fallback Viewer -->
-        <div class="container static-angle-fallback">
-          <div style="border-radius:var(--r-xl);overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#0b0f17;">
-            <img id="fallback-angle-img" src="{{ url_for('static', filename='images/serverbox/sb-s2-front.jpg') }}" alt="Server Box S2 front elevation view" style="width:100%;aspect-ratio:16/9;object-fit:cover;" />
-          </div>
-        </div>
-
-        <div class="container reveal-bottom">
-          <div class="hotspot-strip" role="group" aria-label="Hardware inspection callouts">
-            <button type="button" class="hotspot-card is-active" data-chapter-btn="0">
-              <span class="hotspot-card__title">Chassis</span>
-              <span class="hotspot-card__val">2U matte-graphite · silver ears</span>
-            </button>
-            <button type="button" class="hotspot-card" data-chapter-btn="1">
-              <span class="hotspot-card__title">Storage Bays</span>
-              <span class="hotspot-card__val">12 × hot-swap NVMe / SAS</span>
-            </button>
-            <button type="button" class="hotspot-card" data-chapter-btn="2">
-              <span class="hotspot-card__title">Cooling System</span>
-              <span class="hotspot-card__val">6 × PWM fans · straight airflow</span>
-            </button>
-            <button type="button" class="hotspot-card" data-chapter-btn="4">
-              <span class="hotspot-card__title">Rear Ports &amp; Power</span>
-              <span class="hotspot-card__val">Dual PSU · IPMI · 25GbE SFP28</span>
-            </button>
-          </div>
-
-          <div class="chapter-nav" role="group" aria-label="Select 3D rotation angle">
-            <button type="button" class="chapter-pill is-active" data-chapter-btn="0">01 Chassis</button>
-            <button type="button" class="chapter-pill" data-chapter-btn="1">02 Bays</button>
-            <button type="button" class="chapter-pill" data-chapter-btn="2">03 Cooling</button>
-            <button type="button" class="chapter-pill" data-chapter-btn="3">04 Side Rails</button>
-            <button type="button" class="chapter-pill" data-chapter-btn="4">05 Rear I/O</button>
-          </div>
-          <p class="orbit-hint">Scroll to rotate through every angle &middot; Drag anywhere on the chassis to orbit &middot; Press &larr; / &rarr; keys to step</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Matching Multi-Angle Reference Strip -->
-    <section class="section section-dark" style="padding-top:3.5rem;padding-bottom:4.5rem;">
-      <div class="container">
-        <div class="section-head-split" style="margin-bottom:1.5rem;">
-          <div>
-            <div class="eyebrow">Matching Views</div>
-            <h2 style="font-size:1.75rem;">Every angle of Server Box S2</h2>
-          </div>
-          <span class="mono" style="font-size:0.75rem;color:#8496ae;">Click any view to inspect full size</span>
-        </div>
-
-        <div class="angles-grid">
-          <button type="button" class="angle-card" data-lightbox-src="{{ url_for('static', filename='images/serverbox/sb-s2-front.jpg') }}" data-lightbox-title="Server Box S2 — Front Elevation">
-            <img src="{{ url_for('static', filename='images/serverbox/sb-s2-front.jpg') }}" alt="Front orthographic elevation of Server Box S2" loading="lazy" />
-            <div class="angle-card__cap"><span>Front</span><span>12 hot-swap bays</span></div>
-          </button>
-          <button type="button" class="angle-card" data-lightbox-src="{{ url_for('static', filename='images/serverbox/sb-s2-side.svg') }}" data-lightbox-title="Server Box S2 — Side Rail Profile">
-            <img src="{{ url_for('static', filename='images/serverbox/sb-s2-side.svg') }}" alt="Orthographic side profile showing sliding rack rail" loading="lazy" />
-            <div class="angle-card__cap"><span>Side Profile</span><span>Ball-bearing rails</span></div>
-          </button>
-          <button type="button" class="angle-card" data-lightbox-src="{{ url_for('static', filename='images/serverbox/sb-s2-internals.jpg') }}" data-lightbox-title="Server Box S2 — Open Interior">
-            <img src="{{ url_for('static', filename='images/serverbox/sb-s2-internals.jpg') }}" alt="Top-down open interior of Server Box S2 showing 6 fans and dual heatsinks" loading="lazy" />
-            <div class="angle-card__cap"><span>Interior</span><span>6-fan cooling wall</span></div>
-          </button>
-          <button type="button" class="angle-card" data-lightbox-src="{{ url_for('static', filename='images/serverbox/sb-s2-rear.jpg') }}" data-lightbox-title="Server Box S2 — Rear I/O Elevation">
-            <img src="{{ url_for('static', filename='images/serverbox/sb-s2-rear.jpg') }}" alt="Rear elevation showing dual Titanium PSUs, IPMI, SFP28, and PCIe slots" loading="lazy" />
-            <div class="angle-card__cap"><span>Rear I/O</span><span>Dual PSU + 25GbE</span></div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. HARDWARE DETAILS (Chassis, Cooling, Expandability, Storage, Connectivity, Serviceability) -->
-    <section id="hardware" class="section">
-      <div class="container">
-        <div class="section-head-center sr-reveal">
-          <div class="eyebrow">Hardware Engineering</div>
-          <h2 class="section-title">Designed for the people who rack it, wire it, and keep it running.</h2>
-          <p class="section-lead">Six deliberate mechanical decisions that turn routine upgrades and fault recovery into calm five-minute tasks.</p>
-        </div>
-
-        <div class="hw-bento">
-          <!-- Cooling (Wide) -->
-          <article class="hw-card hw-card--wide sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-detail-cooling.jpg') }}" alt="Close-up of six cooling fans, dual machined CPU heatsinks, and DDR5 memory channels inside Server Box S2" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">01 &middot; Cooling</div>
-              <h3>Straight-through thermal tunnels.</h3>
-              <p>Six hot-swap PWM cooling fans sit in a brushed aluminum shroud directly ahead of dual milled heatsinks and 24 DDR5 channels, pulling cool aisle air straight across every high-heat component with zero cluttered ribbon cabling.</p>
-            </div>
-          </article>
-
-          <!-- Storage (Narrow) -->
-          <article class="hw-card hw-card--narrow sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-detail-storage.jpg') }}" alt="Close-up of Server Box S2 hot-swap NVMe/SAS drive sleds with cobalt status indicators" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">02 &middot; Storage</div>
-              <h3>Twelve bays up front. OS isolated out back.</h3>
-              <p>Tool-less front sleds accept hybrid 3.5&Prime; and 2.5&Prime; NVMe/SAS drives with pinpoint status LEDs, while twin rear NVMe bays mirror the operating system separately from data pools.</p>
-            </div>
-          </article>
-
-          <!-- Connectivity (Narrow) -->
-          <article class="hw-card hw-card--narrow sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-detail-connectivity.jpg') }}" alt="Close-up of dual Titanium power supplies, cobalt-rimmed IPMI port, USB ports, and dual SFP28 cages" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">03 &middot; Connectivity</div>
-              <h3>Clean rear I/O. Isolated control plane.</h3>
-              <p>Dual 25GbE SFP28 uplinks keep VM and storage replication fast, while a cobalt-trimmed dedicated IPMI/Redfish port isolates remote KVM power control on its own VLAN.</p>
-            </div>
-          </article>
-
-          <!-- Expandability (Wide) -->
-          <article class="hw-card hw-card--wide sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-detail-expandability.jpg') }}" alt="Close-up of rear horizontal PCIe expansion bracket bays on Server Box S2" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">04 &middot; Expandability</div>
-              <h3>Room to grow beyond day one.</h3>
-              <p>Eight horizontal rear PCIe expansion bracket positions (4&times; PCIe 5.0 x16 active standard on S2 Core) accommodate 100GbE fabric cards, external JBOD HBAs, or inference accelerators as workloads evolve.</p>
-            </div>
-          </article>
-
-          <!-- Chassis -->
-          <article class="hw-card hw-card--third sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-s2-hero.jpg') }}" alt="Full view of anodized graphite Server Box S2 chassis" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">05 &middot; Chassis</div>
-              <h3>Rigid anodized construction.</h3>
-              <p>Heavy-gauge steel shell with bead-blasted graphite finish, machined silver handles, lockable bezel compatibility, and adjustable 26&Prime;–36&Prime; sliding rails included.</p>
-            </div>
-          </article>
-
-          <!-- Serviceability -->
-          <article class="hw-card hw-card--third sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-service-lab.jpg') }}" alt="Server Box assembly and burn-in test bench with open chassis on anti-static mat" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">06 &middot; Serviceability</div>
-              <h3>Built to swap without guesswork.</h3>
-              <p>Every unit ships with a printed drive-serial bay map attached inside the top lid, labeled A/B power cords, and a slide-out pull-tab containing serial and MAC records.</p>
-            </div>
-          </article>
-
-          <!-- Rack-Ready Deployment -->
-          <article class="hw-card hw-card--third sr-reveal">
-            <div class="hw-card__media">
-              <img src="{{ url_for('static', filename='images/serverbox/sb-colo-aisle.jpg') }}" alt="Clean enterprise colocation rack aisle with matte dark servers and structured cabling" loading="lazy" />
-            </div>
-            <div class="hw-card__body">
-              <div class="hw-card__label">Deployment Option</div>
-              <h3>Ship to your rack — or ours.</h3>
-              <p>Order crated freight delivery straight to your facility, or launch immediately inside a monitored Server Box colocation cage with private IPMI VPN access.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. SPECIFICATIONS (Complete Sample Configurations) -->
-    <section id="specs" class="section section-alabaster">
-      <div class="container">
-        <div class="section-head-split">
-          <div>
-            <div class="eyebrow">Technical Specifications</div>
-            <h2 class="section-title">Complete sample lineup</h2>
-            <p class="section-lead">Inspect processor, memory, storage, networking, form factor, and intended workload across all five Server Box models.</p>
-          </div>
-          <span class="sample-note-pill">Illustrative sample specs &amp; pricing</span>
-        </div>
-
-        <div class="spec-tabs" role="tablist" aria-label="Choose a Server Box model to view specifications">
-          {% for m in models %}
-          <button
-            type="button"
-            class="spec-tab {% if m.id == 's2-core' %}is-active{% endif %}"
-            role="tab"
-            aria-selected="{% if m.id == 's2-core' %}true{% else %}false{% endif %}"
-            aria-controls="spec-panel-{{ m.id }}"
-            data-spec-tab="{{ m.id }}"
-          >{{ m.short_label }}</button>
-          {% endfor %}
-        </div>
-
-        {% for m in models %}
-        <div
-          id="spec-panel-{{ m.id }}"
-          class="spec-panel"
-          role="tabpanel"
-          data-spec-panel="{{ m.id }}"
-          {% if m.id != 's2-core' %}hidden{% endif %}
-        >
-          <div>
-            <div class="spec-panel__img">
-              <img src="{{ m.image }}" alt="{{ m.image_alt }}" loading="lazy" />
-            </div>
-            <div class="mono" style="font-size:0.75rem;color:var(--muted);margin-bottom:0.25rem;">{{ m.sku }} &middot; {{ m.tier }}</div>
-            <h3 style="font-size:1.6rem;margin-bottom:0.45rem;">{{ m.name }}</h3>
-            <p style="font-size:0.94rem;color:var(--body);margin-bottom:1.15rem;">{{ m.tagline }}</p>
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:1.25rem;">
-              <div>
-                <strong class="tabular" style="font-size:1.65rem;color:var(--ink);">{{ m.price_display }}</strong>
-                <div style="font-size:0.76rem;color:var(--muted);">Starting sample price</div>
-              </div>
-              <span style="font-size:0.8rem;font-weight:600;color:var(--success-fg);">{{ m.stock_label }}</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-              <button type="button" class="btn btn-primary" data-load-config="{{ m.id }}">Configure {{ m.short_label }}</button>
-              <button type="button" class="btn btn-outline" data-open-quote data-intent="quote" data-model-name="{{ m.name }}">Request Quote</button>
-            </div>
-          </div>
-
-          <table class="spec-table">
-            <tbody>
-              <tr><th scope="row">Processor</th><td>{{ m.summary.processor }}</td></tr>
-              <tr><th scope="row">Memory</th><td>{{ m.summary.memory }}</td></tr>
-              <tr><th scope="row">Storage</th><td>{{ m.summary.storage }}</td></tr>
-              <tr><th scope="row">Networking</th><td>{{ m.summary.networking }}</td></tr>
-              <tr><th scope="row">Form Factor</th><td>{{ m.summary.form_factor }}</td></tr>
-              <tr><th scope="row">Power Supply</th><td>{{ m.summary.power }}</td></tr>
-              <tr><th scope="row">Expansion</th><td>{{ m.summary.expansion }}</td></tr>
-              <tr><th scope="row">Management</th><td>{{ m.summary.management }}</td></tr>
-              <tr><th scope="row">Intended Workload</th><td>{{ m.summary.workload }}</td></tr>
-              <tr><th scope="row">Sample Lead Time</th><td>{{ m.lead_time }}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- 6. SOLUTIONS (All 6 Requested Workloads) -->
-    <section id="solutions" class="section">
-      <div class="container">
-        <div class="section-head-center sr-reveal">
-          <div class="eyebrow">Solutions</div>
-          <h2 class="section-title">Right-sized hardware for every core workload.</h2>
-          <p class="section-lead">Clear recommendations with realistic hardware rationale — no exaggerated benchmark claims or oversized upsells.</p>
-        </div>
-
-        <div class="solutions-grid">
-          {% for sol in solutions %}
-          <article class="sol-card sr-reveal">
-            <div class="sol-card__media">
-              <img src="{{ sol.image }}" alt="{{ sol.title }} recommended Server Box configuration" loading="lazy" />
-            </div>
-            <div class="sol-card__body">
-              <div class="sol-card__eyebrow">{{ sol.eyebrow }}</div>
-              <h3>{{ sol.title }}</h3>
-              <p>{{ sol.summary }}</p>
-              <div class="sol-card__note">{{ sol.detail }}</div>
-              <div class="sol-card__foot">
-                <span class="mono" style="font-size:0.75rem;color:var(--ink);font-weight:600;">{{ sol.model_label }}</span>
-                <button type="button" class="btn btn-dark btn-sm" data-load-config="{{ sol.model_id }}">Configure &rarr;</button>
-              </div>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. COMPARE & CONFIGURE -->
-    <section id="compare" class="section section-alabaster">
-      <div class="container">
-        <div class="section-head-split">
-          <div>
-            <div class="eyebrow">Compare &amp; Configure</div>
-            <h2 class="section-title">Compare models. Build your exact Server Box.</h2>
-            <p class="section-lead">Pick up to three models to inspect side by side, then dial in CPU, ECC memory, storage, power, deployment, and warranty below.</p>
-          </div>
-          <span class="sample-note-pill">Live sample pricing &amp; compatibility check</span>
-        </div>
-
-        <!-- Comparison Controls & Matrix -->
-        <div class="compare-controls">
-          <div class="compare-checks" role="group" aria-label="Choose servers to compare (up to 3)">
-            {% for m in models %}
-            <label class="check-pill">
-              <input type="checkbox" data-compare-check value="{{ m.id }}" {% if m.id in ['s1-compact', 's2-core', 's4-vault'] %}checked{% endif %} />
-              <span>{{ m.short_label }}</span>
-            </label>
-            {% endfor %}
-          </div>
-
-          <label class="check-pill" style="background:var(--accent-soft);border-color:var(--accent-line);color:#0042aa;">
-            <input type="checkbox" id="diff-only-toggle" />
-            <span>Highlight differences only</span>
-          </label>
-        </div>
-
-        <div class="table-wrap" id="compare-table-container" aria-live="polite"></div>
-
-        <!-- Functional Live Configurator -->
-        <div id="configure" class="configurator">
-          <div class="cfg-box">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--alabaster-2);">
-              <div>
-                <div class="eyebrow" style="margin-bottom:0.25rem;">Interactive Configurator</div>
-                <h3 style="font-size:1.45rem;" id="cfg-model-heading">Server Box S2 Core</h3>
-              </div>
-              <div style="min-width:220px;">
-                <label for="cfg-model-select" class="sr-only">Select Server Box model</label>
-                <select id="cfg-model-select" class="select">
-                  {% for m in models %}
-                  <option value="{{ m.id }}" {% if m.id == 's2-core' %}selected{% endif %}>{{ m.name }} ({{ m.price_display }})</option>
-                  {% endfor %}
-                </select>
-              </div>
-            </div>
-
-            <div id="cfg-groups-root"></div>
-
-            <!-- Deployment & Warranty -->
-            <div class="cfg-group">
-              <span class="cfg-group__label">Deployment Option</span>
-              <div class="cfg-options" id="cfg-deploy-root"></div>
-            </div>
-
-            <div class="cfg-group">
-              <span class="cfg-group__label">Warranty &amp; Support Plan</span>
-              <div class="cfg-options" id="cfg-warranty-root"></div>
-            </div>
-
-            <div class="cfg-group" style="display:flex;align-items:center;gap:1rem;">
-              <label for="cfg-qty" class="cfg-group__label" style="margin:0;">Quantity</label>
-              <input id="cfg-qty" type="number" min="1" max="50" value="1" class="input" style="max-width:96px;" />
-            </div>
-          </div>
-
-          <aside class="cfg-summary" aria-label="Configured build summary">
-            <div class="mono" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#8fa6c4;margin-bottom:0.25rem;" id="cfg-price-caption">Estimated Sample Build</div>
-            <div class="cfg-summary__price" id="cfg-total-price">$7,890</div>
-            <div id="cfg-monthly-line" style="font-size:0.84rem;color:#7ab3ff;font-weight:600;margin-top:0.25rem;" hidden></div>
-            <div style="font-size:0.75rem;color:#8595ab;margin-top:0.25rem;">Illustrative sample pricing &middot; Excl. tax &amp; freight</div>
-
-            <div class="cfg-stats">
-              <div><span>Cores</span><strong id="cfg-stat-cores">64C</strong></div>
-              <div><span>Est. Load</span><strong id="cfg-stat-watts">~410W</strong></div>
-              <div><span>Rack Size</span><strong id="cfg-stat-u">2U</strong></div>
-            </div>
-
-            <div id="cfg-alerts" aria-live="polite"></div>
-
-            <div class="cfg-lines" id="cfg-summary-lines"></div>
-
-            <button type="button" class="btn btn-primary btn-lg" style="width:100%;" id="cfg-quote-btn">
-              Request Quote with This Build
-            </button>
-            <button type="button" class="btn btn-ghost-dark btn-sm" style="width:100%;margin-top:0.6rem;" data-open-quote data-intent="sales">
-              Talk to Sales Engineering
-            </button>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. SUPPORT (Warranty, Delivery, Setup, Support, Serial Check & FAQ) -->
-    <section id="support" class="section">
-      <div class="container">
-        <div class="section-head-center sr-reveal">
-          <div class="eyebrow">Support &amp; Assurance</div>
-          <h2 class="section-title">Clear policies before and after delivery.</h2>
-          <p class="section-lead">All warranty timelines, shipping windows, and contact details below are clearly labeled illustrative sample information.</p>
-        </div>
-
-        <div class="support-grid">
-          <article class="support-card">
-            <h3>Warranty (Sample)</h3>
-            <p>Standard 3-year return-to-base parts &amp; labor included on every chassis. Upgradeable to Next-Business-Day advance parts or 5-year 4-hour metro onsite.</p>
-            <span class="support-card__meta">3-Yr Std · 5-Yr Opt.</span>
-          </article>
-          <article class="support-card">
-            <h3>Delivery &amp; Crating</h3>
-            <p>In-stock systems ship in shock-isolated cartons in 2–6 business days. Heavy 4U storage and GPU nodes travel strapped on pallets with tip/tilt sensors.</p>
-            <span class="support-card__meta">Freight &amp; Lift-Gate Opt.</span>
-          </article>
-          <article class="support-card">
-            <h3>Setup &amp; Burn-In</h3>
-            <p>Each system completes a 24–72 hour MemTest86, thermal fan-curve, dual-PSU failover, and SMART baseline test before leaving the build bench.</p>
-            <span class="support-card__meta">Signed QA Log Included</span>
-          </article>
-          <article class="support-card">
-            <h3>Direct Support</h3>
-            <p>Reach engineers directly via ticket, phone, or isolated IPMI KVM walkthroughs. 24/7 hardware-down response on Pro and Mission Critical plans.</p>
-            <span class="support-card__meta">support@serverbox.example</span>
-          </article>
-        </div>
-
-        <!-- Live Sample Warranty Lookup -->
-        <div class="warranty-lookup">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem;">
-            <div>
-              <h3 style="font-size:1.2rem;margin-bottom:0.25rem;">Sample Warranty &amp; QA Lookup</h3>
-              <p style="font-size:0.88rem;color:var(--body);">Enter a demo serial number to inspect coverage window and factory burn-in status.</p>
-            </div>
-            <form id="warranty-form" style="display:flex;flex-wrap:wrap;gap:0.55rem;" novalidate>
-              <label for="warranty-serial" class="sr-only">Server serial number</label>
-              <input id="warranty-serial" type="text" class="input mono" style="width:220px;" placeholder="SB-S2-001" />
-              <button type="submit" class="btn btn-dark">Check Serial</button>
-            </form>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;margin-top:0.85rem;">
-            <span style="font-size:0.75rem;color:var(--muted);font-weight:600;">Try sample serials:</span>
-            {% for sn in sample_serials %}
-            <button type="button" class="spec-tab mono" style="padding:0.28rem 0.65rem;font-size:0.73rem;" data-try-serial="{{ sn }}">{{ sn }}</button>
-            {% endfor %}
-          </div>
-          <div id="warranty-output" aria-live="polite" style="margin-top:1rem;"></div>
-        </div>
-
-        <!-- FAQ Accordion -->
-        <div style="max-width:860px;margin:0 auto;">
-          <h3 style="font-size:1.5rem;text-align:center;margin-bottom:1.25rem;">Frequently Asked Questions</h3>
-          <div class="accordion">
-            {% for faq in faqs %}
-            <div class="accordion__item">
-              <h4>
-                <button
-                  type="button"
-                  class="accordion__btn"
-                  aria-expanded="{% if loop.first %}true{% else %}false{% endif %}"
-                  aria-controls="faq-p-{{ loop.index }}"
-                >
-                  <span>{{ faq.q }}</span>
-                  <svg class="accordion__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-              </h4>
-              <div id="faq-p-{{ loop.index }}" class="accordion__panel" {% if not loop.first %}hidden{% endif %}>
-                <p>{{ faq.a }}</p>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. CLOSING CTA -->
-    <section class="closing-cta">
-      <div class="container">
-        <div class="eyebrow" style="justify-content:center;">Ready When Your Rack Is</div>
-        <h2>Configure your next server without waiting on a callback.</h2>
-        <p>Start with an instant sample build online, or share your rack power and workload goals with sales engineering for a written quote.</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.8rem;">
-          <a href="#configure" class="btn btn-primary btn-lg">Configure Server Box</a>
-          <button type="button" class="btn btn-ghost-dark btn-lg" data-open-quote data-intent="quote">Request a Quote</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand" style="margin-bottom:0.85rem;">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="1" y="1" width="30" height="30" rx="7" fill="#131924" stroke="rgba(255,255,255,0.2)"/>
-              <rect x="6" y="7.5" width="20" height="4.2" rx="1.2" fill="#F2F5F9"/>
-              <circle cx="9.2" cy="9.6" r="1.05" fill="#0066FF"/>
-              <rect x="6" y="13.9" width="20" height="4.2" rx="1.2" fill="#F2F5F9"/>
-              <circle cx="9.2" cy="16" r="1.05" fill="#0066FF"/>
-              <rect x="6" y="20.3" width="20" height="4.2" rx="1.2" fill="#0066FF"/>
-              <circle cx="9.2" cy="22.4" r="1.05" fill="#FFFFFF"/>
-            </svg>
-            <span>Server Box</span>
-          </a>
-          <p style="font-size:0.86rem;line-height:1.6;max-width:300px;margin-bottom:1rem;">
-            Commercial server hardware, transparent specifications, 24–72 hour burn-in QA, and optional colocation hosting.
-          </p>
-          <p style="font-size:0.75rem;color:#748399;">
-            All prices, lead times, warranties, serial lookup records, and contact addresses on this site are illustrative sample data.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#reveal">3D Server Reveal</a></li>
-            <li><a href="#hardware">Hardware Details</a></li>
-            <li><a href="#specs">Specifications</a></li>
-            <li><a href="#compare">Compare Models</a></li>
-            <li><a href="#configure">Configure &amp; Quote</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Solutions</h4>
-          <ul>
-            <li><a href="#solutions">Business Applications</a></li>
-            <li><a href="#solutions">Virtualization</a></li>
-            <li><a href="#solutions">Storage &amp; ZFS</a></li>
-            <li><a href="#solutions">Development &amp; CI</a></li>
-            <li><a href="#solutions">Backup &amp; DR</a></li>
-            <li><a href="#solutions">AI Workloads</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact (Sample)</h4>
-          <ul>
-            <li><a href="mailto:sales@serverbox.example">sales@serverbox.example</a></li>
-            <li><a href="mailto:support@serverbox.example">support@serverbox.example</a></li>
-            <li class="mono" style="font-size:0.82rem;color:#c2cddc;">+1 (512) 555-0140</li>
-            <li style="font-size:0.8rem;">400 Precision Way, Austin, TX</li>
-            <li><a href="#support">FAQ &amp; Warranty Check</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; {{ current_year }} Server Box (Illustrative Sample Brand). Replace sample terms with verified business details before launch.</span>
-        <a href="#top" style="color:#c2cddc;font-weight:600;">Back to top &uarr;</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Accessible Quote / Sales Modal -->
-  <div id="quote-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" hidden>
-    <div class="modal">
-      <div class="modal__head">
-        <div>
-          <div class="eyebrow" style="margin-bottom:0.2rem;" id="quote-modal-eyebrow">Sample Request</div>
-          <h2 id="quote-modal-title" style="font-size:1.3rem;">Request a Quote</h2>
-        </div>
-        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal__body">
-        <form id="quote-form" novalidate style="display:grid;gap:1rem;">
-          <input type="hidden" id="qf-intent" name="intent" value="quote" />
-          <p style="font-size:0.82rem;color:var(--muted);">Demo form with client &amp; Flask server validation. Generates a sample reference code; no card is charged.</p>
-
-          <div>
-            <label for="qf-name" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Full name *</label>
-            <input id="qf-name" name="name" type="text" class="input" required />
-            <span class="field-error" data-err="name"></span>
-          </div>
-          <div>
-            <label for="qf-email" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Work email *</label>
-            <input id="qf-email" name="email" type="email" class="input" placeholder="you@company.com" required />
-            <span class="field-error" data-err="email"></span>
-          </div>
-          <div>
-            <label for="qf-company" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Company / Team *</label>
-            <input id="qf-company" name="company" type="text" class="input" required />
-            <span class="field-error" data-err="company"></span>
-          </div>
-          <div>
-            <label for="qf-config" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Selected configuration (editable)</label>
-            <textarea id="qf-config" name="config_text" class="textarea mono" style="font-size:0.78rem;min-height:88px;"></textarea>
-          </div>
-          <div>
-            <label for="qf-notes" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Notes (timeline, rack power, OS, PO request)</label>
-            <textarea id="qf-notes" name="notes" class="textarea" placeholder="Optional details for our sales engineers…"></textarea>
-          </div>
-          <label style="display:flex;gap:0.6rem;align-items:flex-start;font-size:0.82rem;color:var(--body);cursor:pointer;">
-            <input type="checkbox" name="consent" style="margin-top:3px;accent-color:var(--accent);" />
-            <span>I understand this submits a sample local quote request with no real payment or email sent.</span>
-          </label>
-          <span class="field-error" data-err="consent"></span>
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="qf-submit">Submit Sample Request</button>
-        </form>
-
-        <div id="quote-confirmation" hidden></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Full-Size Image Lightbox -->
-  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="modal modal--wide">
-      <div class="modal__head">
-        <h2 id="lightbox-title" style="font-size:1.1rem;color:#fff;">View</h2>
-        <button type="button" class="modal__close" data-close-modal aria-label="Close image view">&times;</button>
-      </div>
-      <div class="modal__body">
-        <img id="lightbox-img" src="" alt="" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#07090d;" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Embedded structured sample data for JS -->
-  <script id="sb-models-json" type="application/json">{{ models | tojson }}</script>
-  <script id="sb-deploy-json" type="application/json">{{ deployment_options | tojson }}</script>
-  <script id="sb-warranty-json" type="application/json">{{ warranty_options | tojson }}</script>
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" onerror="this.onerror=null; this.src='/public/static/js/main.js';"></script>
 </body>
 </html>
