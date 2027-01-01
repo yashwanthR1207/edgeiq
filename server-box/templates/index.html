@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% from "partials/product_card.html" import render_product_card %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}Server Box — Enterprise Server Hardware, Configured &amp; Hosted{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="{{ url_for('static', filename='images/hero-rack-cluster.jpg') }}" alt="" />
+  </div>
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__eyebrow">
+        <span>Enterprise Hardware &middot; Colocation &middot; Direct Support</span>
+      </div>
+      <h1 class="hero__title">Server hardware built cleanly, priced clearly, ready to rack.</h1>
+      <p class="hero__lead">
+        Configure rackmount, AI/GPU, storage, and quiet office servers with verified compatibility, 24–72 hour burn-in testing, and optional colocation hosting—without waiting days just to see baseline specs.
+      </p>
+      <div class="hero__actions">
+        <a href="/catalog" class="btn btn-primary btn-lg">Explore servers {{ icon('arrow-right', 18) }}</a>
+        <a href="/contact?intent=sales" class="btn btn-ghost-dark btn-lg">Talk to sales</a>
+      </div>
+      <div class="hero__meta-strip">
+        <div>
+          <span class="hero__stat-label">Lead Time (In Stock)</span>
+          <span class="hero__stat-val">2–6 business days</span>
+        </div>
+        <div>
+          <span class="hero__stat-label">Warranty Coverage</span>
+          <span class="hero__stat-val">3-Yr Standard · 5-Yr SLA Opt.</span>
+        </div>
+        <div>
+          <span class="hero__stat-label">Quality Control</span>
+          <span class="hero__stat-val">24–72h thermal &amp; ECC soak</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Customer Journey Strip -->
+<section class="journey-bar" aria-label="Buying journey overview">
+  <div class="container">
+    <div class="journey-steps">
+      <a href="/catalog" class="journey-step">
+        <span class="journey-step__num">01</span>
+        <span>
+          <span class="journey-step__title">Discover a server</span>
+          <span class="journey-step__sub">Filter by workload, form factor &amp; budget</span>
+        </span>
+      </a>
+      <a href="/compare" class="journey-step">
+        <span class="journey-step__num">02</span>
+        <span>
+          <span class="journey-step__title">Compare configurations</span>
+          <span class="journey-step__sub">Side-by-side matrix up to 4 models</span>
+        </span>
+      </a>
+      <a href="/servers/sb-r240-flex" class="journey-step">
+        <span class="journey-step__num">03</span>
+        <span>
+          <span class="journey-step__title">Choose a product</span>
+          <span class="journey-step__sub">Live CPU, ECC RAM, storage &amp; PSU checks</span>
+        </span>
+      </a>
+      <a href="/quote" class="journey-step">
+        <span class="journey-step__num">04</span>
+        <span>
+          <span class="journey-step__title">Purchase or quote</span>
+          <span class="journey-step__sub">Ship to rack, PO Net-30, or host with us</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Featured Hardware &middot; Sample Catalog</div>
+        <h2 class="section-title">Flagship platforms across compute, AI, and storage</h2>
+        <p class="section-subtitle">
+          Every server below includes <button type="button" class="glossary-term" data-glossary-term="ECC">ECC</button> memory, dedicated <button type="button" class="glossary-term" data-glossary-term="BMC / IPMI">BMC / IPMI</button> management, and a printed drive placement map. Sample pricing shown for rapid planning.
+        </p>
+      </div>
+      <a href="/catalog" class="btn btn-secondary">View all {{ all_servers_count }} servers {{ icon('arrow-right', 16) }}</a>
+    </div>
+
+    <div class="grid grid-3">
+      {% for server in featured_servers %}
+        {{ render_product_card(server) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Key Benefits -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Why Infrastructure Teams Buy Here</div>
+        <h2 class="section-title">Built for operators who maintain what they buy</h2>
+        <p class="section-subtitle">No opaque part numbers or surprise freight fees. Every chassis arrives tested, documented, and straightforward to service.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      <article class="card benefit-card">
+        <div class="benefit-icon">{{ icon('cpu', 20) }}</div>
+        <h3>Transparent specifications</h3>
+        <p>Real socket counts, RAM channel layout, backplane wiring, rail depth, and power plug specs listed up front before you call sales.</p>
+      </article>
+      <article class="card benefit-card">
+        <div class="benefit-icon">{{ icon('shield', 20) }}</div>
+        <h3>24–72h burn-in verified</h3>
+        <p>Each build passes MemTest86, thermal curve checks, dual-PSU failover testing, and SMART drive baselines with a signed QA report inside the box.</p>
+      </article>
+      <article class="card benefit-card">
+        <div class="benefit-icon">{{ icon('server', 20) }}</div>
+        <h3>Buy hardware or colocate</h3>
+        <p>Ship crated to your own rack, or leave your server inside a monitored Server Box colocation cage with private IPMI VPN access on turn-up day.</p>
+      </article>
+      <article class="card benefit-card">
+        <div class="benefit-icon">{{ icon('truck', 20) }}</div>
+        <h3>Clear warranty &amp; spares</h3>
+        <p>Standard 3-year return-to-base included on every chassis, with optional Next-Business-Day advance replacement or 4-hour metro onsite SLAs.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions Preview -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Workload Blueprints</div>
+        <h2 class="section-title">Start from what you need to run</h2>
+        <p class="section-subtitle">Reference architectures mapped directly to tested configurations, rack space, and rough budget expectations.</p>
+      </div>
+      <a href="/solutions" class="btn btn-secondary">All 5 solutions &amp; hosting {{ icon('arrow-right', 16) }}</a>
+    </div>
+
+    <div class="grid grid-2">
+      {% for sol in solutions_preview %}
+      <article class="card" style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="eyebrow" style="margin-bottom:0;">{{ sol.eyebrow }}</div>
+        <h3 style="font-size:1.3rem;">{{ sol.title }}</h3>
+        <p class="text-sm" style="color:var(--slate-600);line-height:1.6;flex:1;">{{ sol.summary }}</p>
+        <div class="flex-row flex-wrap" style="justify-content:space-between;padding-top:0.75rem;border-top:1px solid var(--slate-150);">
+          <span class="mono text-xs text-muted">{{ sol.tiers[0].est }}</span>
+          <a href="/solutions#{{ sol.id }}" class="btn-link text-sm">See recommended setup &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Customer Proof -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Customer Proof &middot; Sample Stories</div>
+        <h2 class="section-title">How teams deploy Server Box in production</h2>
+        <p class="section-subtitle">Illustrative sample case studies reflecting common consolidation, private AI, and office server deployments.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      {% for story in customer_proof %}
+      <article class="quote-card">
+        <span class="quote-card__metric">{{ story.outcome }}</span>
+        <blockquote>&ldquo;{{ story.quote }}&rdquo;</blockquote>
+        <div class="quote-card__author">
+          <div>
+            <div class="quote-card__name">{{ story.author }}</div>
+            <div class="quote-card__role">{{ story.role }}, {{ story.company }}</div>
+            <div class="text-xs text-muted" style="margin-top:2px;">{{ story.industry }}</div>
+          </div>
+          <span class="badge badge-neutral">{{ story.model }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Facility Feature Band -->
+<section class="section">
+  <div class="container">
+    <div class="split-layout" style="align-items:center;">
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--slate-200);box-shadow:var(--shadow-sm);">
+        <img src="{{ url_for('static', filename='images/datacenter-lab.jpg') }}" alt="Server Box assembly and burn-in testing bay with dual-socket server on anti-static bench" style="width:100%;aspect-ratio:16/10;object-fit:cover;" loading="lazy" />
+      </div>
+      <div class="stack-4">
+        <div class="eyebrow" style="margin-bottom:0;">Assembly &amp; Hosting</div>
+        <h2 class="section-title">From our burn-in bench straight to your rack—or ours</h2>
+        <p style="color:var(--slate-600);line-height:1.65;">
+          Need to skip server-room power and cooling upgrades? Select <strong>Server Box Colocation</strong> or <strong>Managed Bare-Metal Hosting</strong> inside any server configurator. We handle rack mounting, dual A/B power, cabling, and private IPMI VPN handoff.
+        </p>
+        <div class="flex-row flex-wrap" style="gap:0.75rem;padding-top:0.25rem;">
+          <a href="/solutions#hosting" class="btn btn-dark">Explore hosting tiers</a>
+          <a href="/company#process" class="btn btn-secondary">See 5-step QA process</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow" style="color:#7ab3ff;margin-bottom:0.5rem;">Ready to size a build?</div>
+        <h2>Configure online or share your workload specs with an engineer.</h2>
+        <p>Written quotes confirm real lead times, freight crating, and volume pricing within 1 business day. Net-30 Purchase Orders accepted for qualified organizations.</p>
+      </div>
+      <div class="flex-row flex-wrap" style="gap:0.75rem;">
+        <a href="/catalog" class="btn btn-primary btn-lg">Explore servers</a>
+        <a href="/contact?intent=quote" class="btn btn-ghost-dark btn-lg">Request a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

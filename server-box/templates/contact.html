@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Contact &amp; Request a Quote — Server Box{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">Contact &amp; Quote</span>
+    </nav>
+    <h1 class="page-header__title">Talk to Sales or Request a Quote</h1>
+    <p class="page-header__lead">
+      Reach our engineering team directly for written hardware quotes, volume pricing, Net-30 PO setup, colocation racks, or technical support.
+    </p>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="intent-tabs" role="tablist" aria-label="Select inquiry type">
+      {% set tabs = [
+        ('quote', 'Request a Quote'),
+        ('sales', 'Talk to Sales Engineering'),
+        ('colocation', 'Colocation & Hosting'),
+        ('support', 'Technical Support')
+      ] %}
+      {% for key, label in tabs %}
+      <button type="button" class="intent-tab {% if intent == key %}is-active{% endif %}" role="tab" aria-selected="{% if intent == key %}true{% else %}false{% endif %}" data-intent-tab="{{ key }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="split-layout">
+      <div>
+        <form id="contact-form" class="card" novalidate>
+          {% set headings = {
+            'quote': 'Request a Formal Quote',
+            'sales': 'Talk to Sales Engineering',
+            'colocation': 'Colocation & Hosting Inquiry',
+            'support': 'Open a Technical Support Request'
+          } %}
+          <h2 id="contact-form-heading" style="font-size:1.45rem;margin-bottom:0.35rem;">{{ headings.get(intent, 'Request a Formal Quote') }}</h2>
+          <p class="text-sm text-muted" style="margin-bottom:1.5rem;">Demo form: validates client-side and server-side and returns a sample reference code. No external email is sent.</p>
+
+          <input type="hidden" id="contact-intent-input" name="intent" value="{{ intent }}" />
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name" class="field__label">Full name <span class="field__req">*</span></label>
+              <input id="c-name" name="name" type="text" class="input" autocomplete="name" required />
+              <span class="field__error" data-error-for="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-email" class="field__label">Work email <span class="field__req">*</span></label>
+              <input id="c-email" name="email" type="email" class="input" autocomplete="email" placeholder="you@company.com" required />
+              <span class="field__error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-company" class="field__label">Company / Organization <span class="field__req">*</span></label>
+              <input id="c-company" name="company" type="text" class="input" autocomplete="organization" required />
+              <span class="field__error" data-error-for="company"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-phone" class="field__label">Phone (optional)</label>
+              <input id="c-phone" name="phone" type="tel" class="input" autocomplete="tel" />
+            </div>
+
+            <div id="contact-server-row" class="field span-2" {% if intent == 'support' %}hidden{% endif %}>
+              <label for="c-server" class="field__label">Server model of interest (optional)</label>
+              <select id="c-server" name="server_slug" class="select">
+                <option value="">Not sure yet / Multiple models</option>
+                {% for s in all_servers %}
+                <option value="{{ s.slug }}" {% if selected_server and selected_server.slug == s.slug %}selected{% endif %}>{{ s.name }} — {{ s.form_factor }} ({{ s.price_display }})</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="c-qty" class="field__label">Estimated quantity</label>
+              <input id="c-qty" name="quantity" type="number" min="1" max="250" value="1" class="input" />
+            </div>
+
+            <div class="field">
+              <label for="c-timeline" class="field__label">Target timeline</label>
+              <select id="c-timeline" name="timeline" class="select">
+                <option>Immediate (this week)</option>
+                <option selected>Within 30 days</option>
+                <option>1–3 months</option>
+                <option>Budget planning / exploring</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="c-message" class="field__label">Configuration notes or project details</label>
+              <textarea id="c-message" name="message" class="textarea" placeholder="Tell us about your workload, preferred OS/hypervisor, rack power (120V vs 208V), or serial number…">{{ prefill_note }}</textarea>
+              <span class="field__error" data-error-for="message"></span>
+            </div>
+
+            <div class="field span-2">
+              <label class="checkbox-row">
+                <input type="checkbox" name="consent" />
+                <span>I understand this is a sample demonstration site and would like a mock reference confirmation generated.</span>
+              </label>
+              <span class="field__error" data-error-for="consent"></span>
+            </div>
+
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Submit Sample Request</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="contact-confirmation" hidden></div>
+      </div>
+
+      <!-- Direct Contact Card -->
+      <aside class="stack-4">
+        {% for ch in channels %}
+        <div class="card">
+          <h3 style="font-size:1.08rem;margin-bottom:0.35rem;">{{ ch.title }}</h3>
+          <p class="text-sm text-muted" style="margin-bottom:0.75rem;">{{ ch.detail }}</p>
+          <div class="mono text-sm" style="color:var(--navy-900);display:grid;gap:0.2rem;margin-bottom:0.5rem;">
+            <span>{{ ch.email }}</span>
+            <span>{{ ch.phone }}</span>
+          </div>
+          <div class="text-xs text-muted">{{ ch.hours }} &middot; {{ ch.sla }}</div>
+        </div>
+        {% endfor %}
+
+        <div class="card-subtle">
+          <h3 style="font-size:0.95rem;margin-bottom:0.35rem;">Headquarters (Sample Address)</h3>
+          <p class="text-sm text-muted">400 Precision Way, Suite 120<br/>Austin, TX 78701, USA</p>
+          <p class="text-xs text-muted" style="margin-top:0.5rem;">Visits and rack tours by appointment.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/forms.js') }}"></script>
+{% endblock %}

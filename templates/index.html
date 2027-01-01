@@ -217,7 +217,7 @@
                 </div>
                 <div class="max-w-6xl mx-auto relative h-[60vh] flex items-center justify-center">
                     <div class="w-1/2 h-full border border-dashed border-brand-lightGray rounded-3xl flex items-center justify-center bg-brand-white z-10">
-                        <span class="text-brand-gray text-sm tracking-widest">[ /assets/images/hardware.png ]</span>
+                        <img src="{{ url_for('static', filename='images/hardware.jpg') }}" alt="Edge Hardware" class="w-full h-full object-cover rounded-3xl opacity-90 transition-transform duration-700 hover:scale-105">
                     </div>
                     
                     <div class="absolute inset-0 pointer-events-none flex items-center justify-center hardware-labels">
@@ -249,7 +249,7 @@
                     <h2 class="text-4xl md:text-6xl font-bold tracking-tight">See the store differently.</h2>
                 </div>
                 <div class="max-w-6xl mx-auto h-[60vh] border border-brand-lightGray bg-brand-offWhite rounded-3xl relative overflow-hidden flex items-center justify-center">
-                    <span class="text-brand-gray text-sm tracking-widest z-0">[ /assets/images/computer-vision.png ]</span>
+                    <img src="{{ url_for('static', filename='images/computer-vision.png') }}" alt="Computer Vision" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-darken filter grayscale-[30%]">
                     
                     <!-- Bounding box animations -->
                     <div class="absolute border-2 border-brand-blue rounded-md w-32 h-64 top-1/4 left-1/4 animate-pulse opacity-50 flex items-start justify-start p-1 cv-box">
@@ -317,7 +317,7 @@
                 </div>
                 
                 <div class="max-w-5xl mx-auto h-[50vh] bg-white rounded-3xl border border-brand-lightGray relative overflow-hidden flex items-center justify-center mb-16 shadow-sm">
-                    <span class="text-brand-gray text-sm tracking-widest">[ /assets/images/store-heatmap.png ]</span>
+                    <img src="{{ url_for('static', filename='images/store-heatmap.png') }}" alt="Store Heatmap" class="absolute inset-0 w-full h-full object-cover opacity-50 filter hue-rotate-[220deg] mix-blend-multiply">
                     <!-- Abstract dots animation -->
                     <div class="absolute w-3 h-3 bg-brand-blue rounded-full blur-[2px] opacity-70 animate-[ping_3s_infinite] top-1/3 left-1/4"></div>
                     <div class="absolute w-4 h-4 bg-brand-cyan rounded-full blur-[2px] opacity-50 animate-[ping_4s_infinite] top-1/2 right-1/3"></div>
@@ -360,7 +360,7 @@
                             <div class="text-xl font-medium text-brand-black text-center px-4 bg-white/80 backdrop-blur rounded-lg py-2">OPEN ADDITIONAL BILLING COUNTER</div>
                         </div>
                         <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-brand-lightGray/50 to-transparent"></div>
-                        <span class="text-brand-gray text-sm tracking-widest z-0">[ QUEUE VISUALIZATION ]</span>
+                        <img src="{{ url_for('static', filename='images/queue-viz.png') }}" alt="Queue Visualization" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-darken filter grayscale-[50%] z-0">
                     </div>
                 </div>
             </section>
@@ -376,7 +376,7 @@
                     <div class="flex-1 bg-brand-black rounded-3xl p-8 flex flex-col relative border border-brand-gray/30 group hover:border-brand-gray/60 transition-colors">
                         <h3 class="text-2xl font-semibold mb-8">QR SHOPPING</h3>
                         <div class="flex-1 border border-dashed border-brand-gray/30 rounded-xl flex items-center justify-center mb-8 relative overflow-hidden">
-                            <span class="text-brand-gray text-sm tracking-widest z-10">[ /assets/images/qr-shopping.png ]</span>
+                            <img src="{{ url_for('static', filename='images/qr-shopping.jpg') }}" alt="QR Shopping" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 hover:scale-105 z-0">
                         </div>
                         <div class="flex justify-between text-xs font-mono text-brand-gray">
                             <span>Store QR</span> <span>→</span>
@@ -390,7 +390,7 @@
                     <div class="flex-1 bg-brand-black rounded-3xl p-8 flex flex-col relative border border-brand-gray/30 group hover:border-brand-gray/60 transition-colors">
                         <h3 class="text-2xl font-semibold mb-8">SMART TROLLEY</h3>
                         <div class="flex-1 border border-dashed border-brand-gray/30 rounded-xl flex items-center justify-center mb-8 relative overflow-hidden">
-                            <span class="text-brand-gray text-sm tracking-widest z-10">[ /assets/images/smart-trolley.png ]</span>
+                            <img src="{{ url_for('static', filename='images/smart-trolley.jpg') }}" alt="Smart Trolley" class="absolute inset-0 w-full h-full object-cover opacity-80 transition-all duration-700 hover:scale-105 z-0">
                         </div>
                         <div class="flex justify-between text-xs font-mono text-brand-gray">
                             <span>Product Scan</span> <span>→</span>

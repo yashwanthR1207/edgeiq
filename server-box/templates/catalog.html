@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% from "partials/product_card.html" import render_product_card %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}Server Catalog — Server Box{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Server Catalog</span>
+    </nav>
+    <h1 class="page-header__title">Enterprise Server Catalog</h1>
+    <p class="page-header__lead">
+      Search and filter rackmount, AI/GPU, storage, and office tower servers by processor, memory ceiling, form factor, workload, and availability. Select up to 4 models to compare side by side.
+    </p>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="callout callout--info" style="margin-bottom:var(--space-6);">
+      <div class="callout__body">
+        <strong>Sample catalog data:</strong> Configurations, pricing, and stock lead times shown here are realistic demo figures. Final formal quotes confirm live parts availability and freight.
+      </div>
+    </div>
+
+    <div class="catalog-layout">
+      <!-- Filter Sidebar -->
+      <aside id="filter-panel" class="filter-panel" aria-label="Server catalog filters">
+        <div class="filter-panel__head">
+          <h2 style="font-size:1rem;">Filter Servers</h2>
+          <button type="button" class="btn-link text-xs" data-reset-filters>Reset all</button>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Workload</h3>
+          <div class="filter-chips">
+            <label class="filter-radio"><span><input type="radio" name="workload" value="all" {% if initial_filters.workload == 'all' %}checked{% endif %} />All workloads</span></label>
+            {% for w in workload_filters %}
+            <label class="filter-radio"><span><input type="radio" name="workload" value="{{ w }}" {% if initial_filters.workload == w %}checked{% endif %} />{{ w }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Form Factor</h3>
+          <div class="filter-chips">
+            <label class="filter-radio"><span><input type="radio" name="form_factor" value="all" {% if initial_filters.form_factor == 'all' %}checked{% endif %} />All chassis sizes</span></label>
+            {% for ff in form_factors %}
+            <label class="filter-radio"><span><input type="radio" name="form_factor" value="{{ ff }}" {% if initial_filters.form_factor == ff %}checked{% endif %} />{{ ff }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Processor Family</h3>
+          <div class="filter-chips">
+            <label class="filter-radio"><span><input type="radio" name="cpu_family" value="all" {% if initial_filters.cpu_family == 'all' %}checked{% endif %} />Any CPU</span></label>
+            {% for cpu in cpu_families %}
+            <label class="filter-radio"><span><input type="radio" name="cpu_family" value="{{ cpu }}" {% if initial_filters.cpu_family == cpu %}checked{% endif %} />{{ cpu }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Pricing Mode</h3>
+          <div class="filter-chips">
+            <label class="filter-radio"><span><input type="radio" name="pricing" value="all" {% if initial_filters.pricing == 'all' %}checked{% endif %} />All pricing</span></label>
+            <label class="filter-radio"><span><input type="radio" name="pricing" value="instant" {% if initial_filters.pricing == 'instant' %}checked{% endif %} />Instant sample price</span></label>
+            <label class="filter-radio"><span><input type="radio" name="pricing" value="quote" {% if initial_filters.pricing == 'quote' %}checked{% endif %} />Quote required</span></label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-min-ram" class="filter-group__title" style="display:block;">Minimum Max Memory</label>
+          <select id="filter-min-ram" class="select">
+            <option value="0" {% if initial_filters.min_ram == 0 %}selected{% endif %}>Any RAM capacity</option>
+            <option value="128" {% if initial_filters.min_ram == 128 %}selected{% endif %}>128 GB+</option>
+            <option value="512" {% if initial_filters.min_ram == 512 %}selected{% endif %}>512 GB+</option>
+            <option value="1024" {% if initial_filters.min_ram == 1024 %}selected{% endif %}>1 TB+</option>
+            <option value="2048" {% if initial_filters.min_ram == 2048 %}selected{% endif %}>2 TB</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="filter-in-stock" {% if initial_filters.in_stock %}checked{% endif %} />
+            <span>In-stock ready to ship only</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Main Catalog Results -->
+      <div>
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">{{ icon('search', 16) }}</span>
+            <label for="catalog-search" class="sr-only">Search servers by model, SKU, CPU, or workload</label>
+            <input id="catalog-search" type="search" class="input" placeholder="Search model, CPU, NVMe, SKU… (press /)" value="{{ initial_filters.q }}" />
+            <button type="button" id="catalog-search-clear" class="search-box__clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <button type="button" id="mobile-filter-btn" class="btn btn-secondary btn-sm catalog-mobile-filter-btn" aria-expanded="false" aria-controls="filter-panel">
+              Filters
+            </button>
+            <span id="catalog-count" class="mono text-xs text-muted" role="status" aria-live="polite">{{ servers | length }} servers found</span>
+            <label for="catalog-sort" class="sr-only">Sort servers</label>
+            <select id="catalog-sort" class="select" style="width:auto;min-height:38px;font-size:0.8125rem;">
+              <option value="recommended" {% if initial_filters.sort == 'recommended' %}selected{% endif %}>Sort: Recommended</option>
+              <option value="price_asc" {% if initial_filters.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+              <option value="price_desc" {% if initial_filters.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+              <option value="memory_desc" {% if initial_filters.sort == 'memory_desc' %}selected{% endif %}>Max Memory: Highest</option>
+              <option value="cores_desc" {% if initial_filters.sort == 'cores_desc' %}selected{% endif %}>Base Cores: Highest</option>
+              <option value="name_asc" {% if initial_filters.sort == 'name_asc' %}selected{% endif %}>Name: A–Z</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="Catalog layout view">
+              <button type="button" class="is-active" data-view-mode="grid" aria-pressed="true">{{ icon('grid', 14) }} Grid</button>
+              <button type="button" data-view-mode="table" aria-pressed="false">{{ icon('list', 14) }} Table</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+
+        <!-- Grid View -->
+        <div id="catalog-grid" class="catalog-grid">
+          {% for server in servers %}
+            {{ render_product_card(server) }}
+          {% endfor %}
+        </div>
+
+        <!-- Comparison Table View -->
+        <div id="catalog-table-wrap" class="table-scroll" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Server / SKU</th>
+                <th>Processor</th>
+                <th>Memory</th>
+                <th>Storage</th>
+                <th>Form Factor</th>
+                <th>Workload</th>
+                <th>Sample Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty Results State -->
+        <div id="catalog-empty" class="empty-state" {% if servers %}hidden{% endif %}>
+          <h3 class="empty-state__title">No servers match your current filters</h3>
+          <p class="empty-state__text">
+            Try clearing one or more filters, lowering minimum RAM, or searching with a broader term like <code>EPYC</code>, <code>Xeon</code>, <code>NVMe</code>, or <code>2U</code>.
+          </p>
+          <div class="flex-row flex-wrap" style="justify-content:center;gap:0.75rem;">
+            <button type="button" class="btn btn-dark" data-reset-filters>Reset all filters</button>
+            <a href="/contact?intent=sales" class="btn btn-secondary">Ask sales for a custom build</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="sb-catalog-data" type="application/json">{{ all_servers_json | tojson }}</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+{% endblock %}

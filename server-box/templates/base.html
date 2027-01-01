@@ -1,0 +1,181 @@
+{% from 'partials/icons.html' import logo_mark, icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Server Box — Enterprise Server Hardware &amp; Infrastructure{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Commercial server hardware, transparent specs, custom build-to-order configurations, and colocation hosting for business IT teams.{% endblock %}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="sample-banner" role="note">
+    <div class="container sample-banner__inner">
+      <span><span class="sample-banner__dot" aria-hidden="true"></span><strong>Sample catalog:</strong> {{ sample_notice }}</span>
+      <a href="/support#faq" class="sample-banner__link">How pricing works &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="/" class="brand" aria-label="Server Box Home">
+        {{ logo_mark() }}
+        <span>Server Box</span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a href="/catalog" class="nav-primary__link {% if active_nav == 'catalog' %}is-active{% endif %}">Products</a>
+        <a href="/solutions" class="nav-primary__link {% if active_nav == 'solutions' %}is-active{% endif %}">Solutions</a>
+        <a href="/support" class="nav-primary__link {% if active_nav == 'support' %}is-active{% endif %}">Support</a>
+        <a href="/company" class="nav-primary__link {% if active_nav == 'company' %}is-active{% endif %}">Company</a>
+        <a href="/contact" class="nav-primary__link {% if active_nav == 'contact' %}is-active{% endif %}">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/compare" class="icon-btn" aria-label="Compare selected servers">
+          {{ icon('compare', 16) }}
+          <span class="icon-btn__label">Compare</span>
+          <span class="count-badge" data-compare-count data-count="0"></span>
+        </a>
+        <a href="/quote" class="icon-btn" aria-label="View quote list">
+          {{ icon('bag', 16) }}
+          <span class="icon-btn__label">Quote</span>
+          <span class="count-badge is-accent" data-quote-count data-count="0"></span>
+        </a>
+        <a href="/contact?intent=sales" class="btn btn-primary btn-sm btn-sales-desktop">Talk to sales</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          {{ icon('menu', 20) }}
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <nav aria-label="Mobile navigation">
+        <div class="mobile-nav__links">
+          <a href="/catalog" class="mobile-nav__link {% if active_nav == 'catalog' %}is-active{% endif %}">Products <span>&rarr;</span></a>
+          <a href="/compare" class="mobile-nav__link">Compare Servers <span class="count-badge" data-compare-count data-count="0"></span></a>
+          <a href="/solutions" class="mobile-nav__link {% if active_nav == 'solutions' %}is-active{% endif %}">Solutions &amp; Hosting <span>&rarr;</span></a>
+          <a href="/support" class="mobile-nav__link {% if active_nav == 'support' %}is-active{% endif %}">Support &amp; Docs <span>&rarr;</span></a>
+          <a href="/company" class="mobile-nav__link {% if active_nav == 'company' %}is-active{% endif %}">Company <span>&rarr;</span></a>
+          <a href="/contact" class="mobile-nav__link {% if active_nav == 'contact' %}is-active{% endif %}">Contact <span>&rarr;</span></a>
+          <a href="/quote" class="mobile-nav__link">Quote List <span class="count-badge is-accent" data-quote-count data-count="0"></span></a>
+        </div>
+        <div style="margin-top:1rem;">
+          <a href="/contact?intent=sales" class="btn btn-primary btn-block">Talk to sales</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand footer-brand">
+            {{ logo_mark() }}
+            <span>Server Box</span>
+          </a>
+          <p class="footer-desc">
+            Transparent enterprise server hardware, 24–72 hour burn-in testing, and managed colocation built for teams that value clear specifications over guesswork.
+          </p>
+          <p class="text-xs" style="color:#7c90aa;margin-top:1rem;">
+            Demo sample data: specifications, pricing, lead times, customer stories, and contact details are illustrative.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Products</h3>
+          <ul>
+            <li><a href="/catalog">All Servers</a></li>
+            <li><a href="/catalog?form_factor=1U+Rackmount">1U Rackmount</a></li>
+            <li><a href="/catalog?form_factor=2U+Rackmount">2U Rackmount</a></li>
+            <li><a href="/catalog?form_factor=4U+Rackmount">4U GPU &amp; Storage</a></li>
+            <li><a href="/catalog?form_factor=Mid-Tower">Quiet Office Towers</a></li>
+            <li><a href="/compare">Compare Models</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Solutions</h3>
+          <ul>
+            <li><a href="/solutions#virtualization">Virtualization</a></li>
+            <li><a href="/solutions#ai">AI &amp; Inference</a></li>
+            <li><a href="/solutions#storage">Storage &amp; ZFS</a></li>
+            <li><a href="/solutions#backup">Backup &amp; DR</a></li>
+            <li><a href="/solutions#business">Business Apps</a></li>
+            <li><a href="/solutions#hosting">Colocation &amp; Hosting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Support</h3>
+          <ul>
+            <li><a href="/support#docs">Documentation</a></li>
+            <li><a href="/support#warranty">Warranty &amp; SLAs</a></li>
+            <li><a href="/support#rma">Warranty Lookup</a></li>
+            <li><a href="/support#faq">FAQ</a></li>
+            <li><a href="/contact?intent=support">Open Support Ticket</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Company</h3>
+          <ul>
+            <li><a href="/company">About Server Box</a></li>
+            <li><a href="/company#process">Build &amp; QA Process</a></li>
+            <li><a href="/company#hubs">Data Center Hubs</a></li>
+            <li><a href="/contact?intent=sales">Talk to Sales</a></li>
+            <li><a href="/quote">Quote List</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; {{ current_year }} Server Box Systems (Sample Brand). All product data shown is illustrative sample data.</span>
+        <span class="mono">sales@serverbox.example &middot; +1 (512) 555-0140</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Global Comparison Tray -->
+  <div id="compare-tray" class="compare-tray" role="region" aria-label="Selected servers for comparison" aria-hidden="true">
+    <div class="compare-tray__items" data-tray-items></div>
+    <div class="compare-tray__actions">
+      <button type="button" class="btn btn-ghost-dark btn-sm" data-tray-clear>Clear</button>
+      <a href="/compare" class="btn btn-primary btn-sm" data-tray-go>Compare</a>
+    </div>
+  </div>
+
+  <!-- Global Accessible Modal (Docs & Glossary) -->
+  <div id="global-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="global-modal-title" hidden>
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <div id="global-modal-eyebrow" class="eyebrow" style="margin-bottom:0.25rem;">Reference</div>
+          <h2 id="global-modal-title" style="font-size:1.3rem;">Details</h2>
+        </div>
+        <button type="button" class="modal__close" data-modal-close aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="global-modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script id="sb-glossary-data" type="application/json">{{ glossary_json | tojson }}</script>
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

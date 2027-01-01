@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Servers — Server Box{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/catalog">Catalog</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">Compare</span>
+    </nav>
+    <h1 class="page-header__title">Compare Servers Side by Side</h1>
+    <p class="page-header__lead">
+      Compare up to 4 models across processor cores, memory ceilings, drive bays, power draw, OS support, and sample pricing. Differences are subtly highlighted in blue.
+    </p>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="flex-row flex-wrap" style="justify-content:space-between;margin-bottom:var(--space-5);gap:1rem;">
+      <div class="flex-row flex-wrap" style="gap:1rem;">
+        <label class="checkbox-row" style="font-weight:600;">
+          <input type="checkbox" id="compare-diff-only" />
+          <span>Highlight differences only</span>
+        </label>
+        <div style="min-width:250px;">
+          <label for="compare-add-select" class="sr-only">Add server to comparison</label>
+          <select id="compare-add-select" class="select" style="min-height:38px;"></select>
+        </div>
+      </div>
+      <div class="flex-row" style="gap:0.5rem;">
+        <button type="button" id="compare-clear-btn" class="btn btn-secondary btn-sm">Clear all</button>
+        <a href="/catalog" class="btn btn-dark btn-sm">Browse catalog</a>
+      </div>
+    </div>
+
+    <div id="compare-table-wrap" class="table-scroll" hidden></div>
+
+    <div id="compare-empty" class="empty-state" hidden>
+      <h2 class="empty-state__title">No servers selected for comparison yet</h2>
+      <p class="empty-state__text">
+        Pick a server from the dropdown above, or click <strong>Compare</strong> on any card in the catalog to evaluate up to four platforms side by side.
+      </p>
+      <div class="flex-row flex-wrap" style="justify-content:center;gap:0.75rem;">
+        <a href="/compare?ids=sb-r140-core,sb-r240-flex,sb-s424-vault" class="btn btn-secondary">Load sample 3-way compare</a>
+        <a href="/catalog" class="btn btn-primary">Go to Server Catalog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="sb-compare-servers-data" type="application/json">{{ all_servers_json | tojson }}</script>
+<script id="sb-compare-preselected" type="application/json">{{ preselected_ids | tojson }}</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}

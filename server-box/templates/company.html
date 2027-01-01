@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}Company — Server Box{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">Company</span>
+    </nav>
+    <h1 class="page-header__title">Engineering-led server infrastructure</h1>
+    <p class="page-header__lead">
+      Server Box builds, tests, and optionally hosts commercial server hardware for teams that prefer clear specs, fair pricing, and maintainable systems over opaque enterprise contracts.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split-layout" style="align-items:center;">
+      <div class="stack-4">
+        <div class="eyebrow" style="margin-bottom:0;">Our Approach</div>
+        <h2 class="section-title">No bloated part catalogs or hidden support gates</h2>
+        <p style="color:var(--slate-600);line-height:1.68;">
+          Buying a server shouldn't require a week of sales calls just to confirm rail depth, memory slots, or power draw. We standardize around reliable AMD EPYC and Intel Xeon platforms with off-the-shelf serviceable parts, open management interfaces (Redfish/IPMI), and clear upgrade paths.
+        </p>
+        <p style="color:var(--slate-600);line-height:1.68;">
+          Whether a customer orders a single quiet office tower or a three-node virtualization cluster shipped straight into our colocation cage, the same QA process applies to every chassis.
+        </p>
+        <p class="text-xs text-muted">Note: Server Box is a sample commercial brand created for demonstration; addresses and hubs below are illustrative sample locations.</p>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--slate-200);box-shadow:var(--shadow-sm);">
+        <img src="{{ url_for('static', filename='images/datacenter-lab.jpg') }}" alt="Inside Server Box integration and burn-in laboratory" style="width:100%;aspect-ratio:16/10;object-fit:cover;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Quality Assurance</div>
+        <h2 class="section-title">Every chassis follows our 5-step build pipeline</h2>
+        <p class="section-subtitle">Before a server leaves our floor, it is assembled, stressed, labeled, and documented so your deployment day stays calm.</p>
+      </div>
+    </div>
+
+    <div class="process-grid">
+      {% for p in process_steps %}
+      <article class="process-step">
+        <div class="process-step__num">{{ p.step }}</div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.detail }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="hubs" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Logistics &amp; Colocation</div>
+        <h2 class="section-title">Regional Build &amp; Hosting Hubs (Sample)</h2>
+        <p class="section-subtitle">Coordinated parts depots and colocation cages keep freight times and replacement swaps predictable.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      {% for hub in hubs %}
+      <article class="card stack-3">
+        <span class="badge badge-accent" style="align-self:flex-start;">{{ hub.type }}</span>
+        <h3 style="font-size:1.2rem;">{{ hub.city }}</h3>
+        <p class="text-sm" style="color:var(--slate-600);line-height:1.58;">{{ hub.details }}</p>
+        <div class="mono text-xs text-muted" style="padding-top:0.75rem;border-top:1px solid var(--slate-150);">{{ hub.transit }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Planning a hardware refresh this quarter?</h2>
+        <p>Share your rack power, target workload, and OS preference—our sales engineers will send back two clean options to compare.</p>
+      </div>
+      <div class="flex-row flex-wrap" style="gap:0.75rem;">
+        <a href="/catalog" class="btn btn-primary btn-lg">Explore servers</a>
+        <a href="/contact?intent=sales" class="btn btn-ghost-dark btn-lg">Contact our team</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

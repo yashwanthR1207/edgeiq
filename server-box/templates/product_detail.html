@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% from "partials/chassis_svg.html" import front_chassis_svg, rear_chassis_svg %}
+{% from "partials/product_card.html" import render_product_card %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}{{ server.name }} — Server Box{% endblock %}
+{% block body_class %}has-sticky-buy{% endblock %}
+
+{% block content %}
+<section class="page-header--light">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:0.75rem;">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/catalog">Server Catalog</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">{{ server.name }}</span>
+    </nav>
+    <div class="flex-row flex-wrap" style="justify-content:space-between;align-items:flex-end;gap:1rem;">
+      <div>
+        <div class="flex-row flex-wrap" style="gap:0.5rem;margin-bottom:0.5rem;">
+          <span class="badge badge-neutral mono">{{ server.sku }}</span>
+          <span class="badge badge-neutral">{{ server.form_factor }}</span>
+          {% if server.stock_status == 'in_stock' %}
+          <span class="badge badge-stock"><span class="badge-dot"></span>{{ server.stock_label }}</span>
+          {% else %}
+          <span class="badge badge-bto"><span class="badge-dot"></span>{{ server.stock_label }}</span>
+          {% endif %}
+        </div>
+        <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.5rem);">{{ server.name }}</h1>
+        <p style="margin-top:0.4rem;color:var(--slate-600);max-width:680px;font-size:1.02rem;">{{ server.tagline }}</p>
+      </div>
+      <div class="flex-row" style="gap:0.5rem;">
+        <button type="button" class="compare-toggle" data-compare-toggle data-slug="{{ server.slug }}" data-name="{{ server.name }}" data-sku="{{ server.sku }}" aria-pressed="false" style="min-height:40px;padding:0 0.9rem;">
+          {{ icon('compare', 15) }} <span data-compare-label>Compare</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="padding-bottom:var(--space-20);">
+  <div class="container">
+    <div class="detail-layout">
+      <!-- LEFT COLUMN: Media, Interactive Diagrams, Configurator, Specs, Compatibility, Warranty -->
+      <div class="stack-6">
+        <!-- Product Gallery + Technical Diagram Tabs -->
+        <div>
+          <div class="media-tabs" role="tablist" aria-label="Product view selector">
+            <button type="button" class="media-tab is-active" role="tab" aria-selected="true" data-media-tab="photo">Studio Photo</button>
+            <button type="button" class="media-tab" role="tab" aria-selected="false" data-media-tab="front">Front Bay Diagram</button>
+            <button type="button" class="media-tab" role="tab" aria-selected="false" data-media-tab="rear">Rear I/O Diagram</button>
+          </div>
+
+          <div class="media-stage">
+            <div class="media-stage__view media-stage__view--photo" data-media-panel="photo">
+              <img src="{{ server.image }}" alt="{{ server.image_alt }}" />
+            </div>
+
+            <div class="media-stage__view" data-media-panel="front" hidden>
+              <div style="width:100%;" data-diagram-root>
+                {{ front_chassis_svg(server) }}
+                <div class="diagram-callouts">
+                  {% for c in server.diagram.front_callouts %}
+                  <button type="button" class="diagram-callout" data-callout-btn="{{ c.id }}" aria-pressed="false">
+                    <span class="diagram-callout__title"><span class="diagram-callout__index">{{ loop.index }}</span>{{ c.label }}</span>
+                    <span class="diagram-callout__desc">{{ c.detail }}</span>
+                  </button>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+
+            <div class="media-stage__view" data-media-panel="rear" hidden>
+              <div style="width:100%;" data-diagram-root>
+                {{ rear_chassis_svg(server) }}
+                <div class="diagram-callouts">
+                  {% for c in server.diagram.rear_callouts %}
+                  <button type="button" class="diagram-callout" data-callout-btn="{{ c.id }}" aria-pressed="false">
+                    <span class="diagram-callout__title"><span class="diagram-callout__index">{{ loop.index }}</span>{{ c.label }}</span>
+                    <span class="diagram-callout__desc">{{ c.detail }}</span>
+                  </button>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p style="color:var(--slate-600);line-height:1.65;">{{ server.overview }}</p>
+          <ul style="margin-top:0.85rem;display:grid;gap:0.4rem;">
+            {% for b in server.best_for %}
+            <li style="display:flex;gap:0.55rem;align-items:flex-start;font-size:0.9rem;color:var(--slate-700);">
+              <span style="color:var(--accent-600);margin-top:2px;flex-shrink:0;">{{ icon('check', 16) }}</span>
+              <span>{{ b }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Live Interactive Configurator -->
+        <section id="configurator" aria-labelledby="configurator-heading">
+          <div style="margin-bottom:1rem;padding-top:1rem;border-top:1px solid var(--slate-200);">
+            <div class="eyebrow" style="margin-bottom:0.25rem;">Interactive Builder</div>
+            <h2 id="configurator-heading" style="font-size:1.55rem;">Configure your {{ server.name }}</h2>
+            <p class="text-sm text-muted" style="margin-top:0.25rem;">Live compatibility checks validate power headroom, drive bays, and component pairings. Sample pricing deltas shown.</p>
+          </div>
+
+          {% set group_titles = {
+            'gpu': 'GPU Accelerators',
+            'cpu': 'Processor',
+            'ram': 'ECC Memory',
+            'boot': 'OS / Boot Mirror',
+            'storage': 'Data Storage Drives',
+            'controller': 'Storage Controller',
+            'network': 'Networking',
+            'psu': 'Power Supply'
+          } %}
+
+          <div class="stack-4">
+            {% for group_key, options in server.config.items() %}
+            <fieldset class="config-group">
+              <legend class="config-group__title">
+                <span><strong>{{ group_titles.get(group_key, group_key | title) }}</strong></span>
+                {% if group_key == 'ram' %}
+                <button type="button" class="glossary-term text-xs" data-glossary-term="ECC">What is ECC?</button>
+                {% elif group_key == 'psu' %}
+                <button type="button" class="glossary-term text-xs" data-glossary-term="Redundant PSU">Why redundant?</button>
+                {% elif group_key == 'controller' %}
+                <button type="button" class="glossary-term text-xs" data-glossary-term="HBA">HBA vs RAID?</button>
+                {% endif %}
+              </legend>
+              <div class="option-list">
+                {% for opt in options %}
+                <label class="option-card {% if loop.first %}is-selected{% endif %}" data-cfg-group="{{ group_key }}" data-cfg-value="{{ opt.id }}">
+                  <span class="option-card__main">
+                    <input type="radio" name="cfg_{{ group_key }}" value="{{ opt.id }}" {% if loop.first %}checked{% endif %} />
+                    <span>
+                      <span class="option-card__label">{{ opt.label }}</span>
+                    </span>
+                  </span>
+                  <span class="option-card__delta">
+                    {% if opt.delta == 0 %}Included{% elif opt.delta > 0 %}+${{ "{:,}".format(opt.delta) }}{% else %}-${{ "{:,}".format(-opt.delta) }}{% endif %}
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+            {% endfor %}
+
+            <!-- Deployment / Hosting Choice -->
+            <fieldset class="config-group">
+              <legend class="config-group__title"><strong>Deployment &amp; Hosting</strong></legend>
+              <div class="option-list">
+                {% for dep in deployment_options %}
+                <label class="option-card {% if loop.first %}is-selected{% endif %}" data-cfg-group="__deploy" data-cfg-value="{{ dep.id }}">
+                  <span class="option-card__main">
+                    <input type="radio" name="cfg_deploy" value="{{ dep.id }}" {% if loop.first %}checked{% endif %} />
+                    <span>
+                      <span class="option-card__label">{{ dep.label }}</span>
+                      <span class="option-card__sub">{{ dep.summary }}</span>
+                    </span>
+                  </span>
+                  <span class="option-card__delta">
+                    {% if dep.delta == 0 %}Included{% else %}+${{ dep.delta }}{% if dep.monthly_per_u %} + ${{ dep.monthly_per_u * (server.rack_units if server.rack_units > 0 else 1) }}/mo{% endif %}{% endif %}
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <!-- Warranty & SLA Tier -->
+            <fieldset class="config-group">
+              <legend class="config-group__title"><strong>Warranty &amp; Support Plan</strong></legend>
+              <div class="option-list">
+                {% for w in warranty_options %}
+                <label class="option-card {% if loop.first %}is-selected{% endif %}" data-cfg-group="__warranty" data-cfg-value="{{ w.id }}">
+                  <span class="option-card__main">
+                    <input type="radio" name="cfg_warranty" value="{{ w.id }}" {% if loop.first %}checked{% endif %} />
+                    <span>
+                      <span class="option-card__label">{{ w.label }}</span>
+                      <span class="option-card__sub">{{ w.summary }}</span>
+                    </span>
+                  </span>
+                  <span class="option-card__delta">
+                    {% if w.delta == 0 %}Included{% else %}+${{ "{:,}".format(w.delta) }}{% endif %}
+                  </span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- Full Specifications -->
+        <section id="specs" style="padding-top:1.5rem;border-top:1px solid var(--slate-200);">
+          <div class="eyebrow" style="margin-bottom:0.25rem;">Technical Sheet</div>
+          <h2 style="font-size:1.55rem;margin-bottom:1.25rem;">Full Specifications</h2>
+          {% for section_name, rows in server.specs.items() %}
+          <div class="spec-section-block">
+            <h3 class="spec-table-title">{{ section_name }}</h3>
+            <table class="spec-kv-table">
+              <tbody>
+                {% for k, v in rows %}
+                <tr>
+                  <th scope="row">{{ k }}</th>
+                  <td>{{ v }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endfor %}
+        </section>
+
+        <!-- Compatibility Details -->
+        <section id="compatibility" style="padding-top:1.5rem;border-top:1px solid var(--slate-200);">
+          <div class="eyebrow" style="margin-bottom:0.25rem;">Environment Fit</div>
+          <h2 style="font-size:1.55rem;margin-bottom:1rem;">Compatibility &amp; Rack Requirements</h2>
+          <div class="card">
+            <div class="stack-4">
+              <div>
+                <h3 class="text-xs mono text-muted" style="text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Validated Operating Systems &amp; Hypervisors</h3>
+                <div class="flex-row flex-wrap" style="gap:0.45rem;">
+                  {% for os_name in server.compatibility.os_list %}
+                  <span class="badge badge-neutral">{{ os_name }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+              <table class="spec-kv-table">
+                <tbody>
+                  <tr><th scope="row">Rail Kit &amp; Mounting</th><td>{{ server.compatibility.rail_kit }}</td></tr>
+                  <tr><th scope="row">Power Input</th><td>{{ server.compatibility.power_req }}</td></tr>
+                  <tr><th scope="row">Network Transceivers</th><td>{{ server.compatibility.transceivers }}</td></tr>
+                  <tr><th scope="row">Operating Environment</th><td>{{ server.compatibility.ambient }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Warranty, Delivery & In the Box -->
+        <section id="delivery" style="padding-top:1.5rem;border-top:1px solid var(--slate-200);">
+          <div class="eyebrow" style="margin-bottom:0.25rem;">Logistics &amp; Assurance</div>
+          <h2 style="font-size:1.55rem;margin-bottom:1rem;">Warranty, Delivery &amp; What's Included</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">Included in the box</h3>
+              <ul class="stack-2">
+                {% for item in server.in_the_box %}
+                <li style="display:flex;gap:0.5rem;font-size:0.875rem;color:var(--slate-700);">
+                  <span style="color:var(--accent-600);flex-shrink:0;">{{ icon('check', 15) }}</span>
+                  <span>{{ item }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">Delivery &amp; Warranty Policy</h3>
+              <ul class="stack-2" style="font-size:0.875rem;color:var(--slate-600);line-height:1.55;">
+                <li><strong style="color:var(--slate-900);">Burn-in before dispatch:</strong> Every chassis passes 24–72h thermal, RAM, and drive validation.</li>
+                <li><strong style="color:var(--slate-900);">DOA &amp; returns:</strong> 30-day return window for unopened standard configurations; immediate swap on freight damage.</li>
+                <li><strong style="color:var(--slate-900);">Standard warranty:</strong> 3-year parts &amp; depot labor included; upgradeable to NBD or 4-hr onsite.</li>
+                <li><a href="/support#warranty" class="btn-link text-sm">Compare full warranty SLA tiers &rarr;</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Sticky Persistent Purchase / Quote Sidebar -->
+      <aside id="config-sidebar" class="config-sidebar" aria-label="Configuration summary and quote actions">
+        <div class="config-sidebar__head">
+          <div class="text-xs mono text-muted" style="text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">
+            {% if server.pricing_mode == 'quote' %}Estimated Sample Build{% else %}Configured Sample Total{% endif %}
+          </div>
+          <div id="cfg-total-price" class="config-sidebar__price">{{ server.price_display }}</div>
+          <div id="cfg-monthly-row" class="text-sm font-semibold" style="color:var(--accent-700);margin-top:0.2rem;" hidden>
+            + <span id="cfg-monthly">$0 / mo</span> hosting estimate
+          </div>
+          <div class="text-xs text-muted" style="margin-top:0.3rem;">Excl. tax &amp; freight · Formal quote confirms live stock</div>
+        </div>
+
+        <div class="config-sidebar__body">
+          <div class="config-metrics">
+            <div>
+              <span class="config-metric__label">Cores</span>
+              <span id="cfg-cores" class="config-metric__value">{{ server.metrics.base_cores }} cores</span>
+            </div>
+            <div>
+              <span class="config-metric__label">Est. Power</span>
+              <span id="cfg-watts" class="config-metric__value">~{{ server.metrics.base_watts }} W</span>
+            </div>
+            <div>
+              <span class="config-metric__label">Bays Used</span>
+              <span id="cfg-bays" class="config-metric__value">0 / {{ server.metrics.max_bays }}</span>
+            </div>
+          </div>
+
+          <div id="cfg-compat-alerts" class="stack-2" aria-live="polite"></div>
+
+          <div class="field">
+            <label for="cfg-qty" class="field__label">Quantity</label>
+            <input id="cfg-qty" type="number" min="1" max="50" value="1" class="input" style="max-width:110px;" />
+          </div>
+
+          <div class="stack-2">
+            <button type="button" id="cfg-add-quote" class="btn btn-primary btn-lg btn-block">Add Configured Server to Quote</button>
+            <a id="cfg-request-quote" href="/contact?intent=quote&server={{ server.slug }}" class="btn btn-secondary btn-block">Request Formal Quote / PO</a>
+          </div>
+
+          <div id="cfg-summary-lines" class="summary-lines"></div>
+
+          <div class="text-xs text-muted" style="border-top:1px solid var(--slate-150);padding-top:0.75rem;">
+            Questions on power, cabling, or hypervisor licensing? <a href="/contact?intent=sales&server={{ server.slug }}">Talk to a sales engineer</a>.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Related Servers -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Compare Alternatives</div>
+        <h2 class="section-title">Similar platforms to consider</h2>
+      </div>
+      <a href="/catalog" class="btn btn-secondary">All servers &rarr;</a>
+    </div>
+    <div class="grid grid-3">
+      {% for rel in related_servers %}
+        {{ render_product_card(rel, show_featured=false) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Persistent Sticky Bottom Action Bar (mobile + scroll on desktop) -->
+<div id="sticky-buy-bar" class="sticky-buy-bar" role="region" aria-label="Quick configuration total">
+  <div class="sticky-buy-bar__inner">
+    <div>
+      <strong id="sticky-buy-price" style="font-size:1.2rem;color:var(--navy-900);" class="tabular">{{ server.price_display }}</strong>
+      <div id="sticky-buy-sub" class="text-xs text-muted">{{ server.stock_label }}</div>
+    </div>
+    <div class="flex-row" style="gap:0.5rem;">
+      <button type="button" id="sticky-buy-btn" class="btn btn-primary btn-sm">Review &amp; Quote</button>
+    </div>
+  </div>
+</div>
+
+<script id="sb-server-data" type="application/json">{{ server_json | tojson }}</script>
+<script id="sb-warranty-data" type="application/json">{{ warranty_options | tojson }}</script>
+<script id="sb-deploy-data" type="application/json">{{ deployment_options | tojson }}</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chassis_diagram.js') }}"></script>
+<script src="{{ url_for('static', filename='js/configurator.js') }}"></script>
+{% endblock %}

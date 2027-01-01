@@ -1,0 +1,161 @@
+{% macro front_chassis_svg(server) %}
+{% set layout = server.diagram.front_layout %}
+<svg class="diagram-frame" viewBox="0 0 680 260" role="img" aria-label="{{ server.name }} front chassis diagram">
+  <rect x="0" y="0" width="680" height="260" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="24" y="28" fill="#475569" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1">FRONT VIEW · {{ server.form_factor | upper }} · {{ server.sku }}</text>
+
+  {% if layout == 'tower-4bay' %}
+    <!-- Mid-Tower Chassis -->
+    <rect x="240" y="42" width="200" height="198" rx="10" fill="#111C2E" stroke="#334155" stroke-width="2"/>
+    <rect x="256" y="58" width="168" height="162" rx="6" fill="#0B1320" stroke="#22344F"/>
+    <!-- Vertical vents -->
+    {% for i in range(10) %}
+      <rect x="{{ 268 + i * 15 }}" y="70" width="4" height="62" rx="2" fill="#22344F"/>
+    {% endfor %}
+    <!-- 4 Internal bays -->
+    {% for i in range(4) %}
+      <rect x="268" y="{{ 144 + i * 17 }}" width="144" height="13" rx="2" fill="#1A2942" stroke="#334155"/>
+      <rect x="274" y="{{ 148 + i * 17 }}" width="8" height="5" rx="1" fill="#0066FF"/>
+    {% endfor %}
+    <rect x="336" y="224" width="26" height="3" rx="1.5" fill="#0066FF"/>
+    <!-- Callout Markers -->
+    <g data-callout-marker="f1"><circle cx="340" cy="96" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="340" y="100" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+    <g data-callout-marker="f2"><circle cx="408" cy="176" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="408" y="180" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+    <g data-callout-marker="f3"><circle cx="348" cy="225" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="348" y="229" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">3</text></g>
+
+  {% elif layout in ['4u-24bay', '4u-gpu'] %}
+    <!-- 4U Rack Chassis -->
+    <rect x="44" y="54" width="592" height="168" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="44" y="54" width="26" height="168" fill="#1E293B"/>
+    <rect x="610" y="54" width="26" height="168" fill="#1E293B"/>
+    <circle cx="57" cy="90" r="4" fill="#0066FF"/>
+    <rect x="53" y="106" width="8" height="18" rx="2" fill="#475569"/>
+    {% if layout == '4u-24bay' %}
+      {% for col in range(6) %}
+        {% for row in range(4) %}
+          <rect x="{{ 84 + col * 86 }}" y="{{ 68 + row * 35 }}" width="80" height="29" rx="3" fill="#1B283D" stroke="#334155"/>
+          <rect x="{{ 90 + col * 86 }}" y="{{ 78 + row * 35 }}" width="8" height="9" rx="1" fill="#0066FF"/>
+          <line x1="{{ 106 + col * 86 }}" y1="{{ 82 + row * 35 }}" x2="{{ 154 + col * 86 }}" y2="{{ 82 + row * 35 }}" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+        {% endfor %}
+      {% endfor %}
+      <g data-callout-marker="f1"><circle cx="57" cy="146" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="57" y="150" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+      <g data-callout-marker="f2"><circle cx="340" cy="136" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="340" y="140" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+    {% else %}
+      <!-- 4U GPU Airflow Mesh + 8 Lower Bays -->
+      <rect x="84" y="68" width="512" height="86" rx="4" fill="#162235" stroke="#334155"/>
+      {% for r in range(6) %}
+        {% for c in range(28) %}
+          <circle cx="{{ 100 + c * 17.5 }}" cy="{{ 80 + r * 12 }}" r="2.2" fill="#334155"/>
+        {% endfor %}
+      {% endfor %}
+      {% for col in range(8) %}
+        <rect x="{{ 84 + col * 64 }}" y="166" width="58" height="44" rx="3" fill="#1B283D" stroke="#334155"/>
+        <rect x="{{ 90 + col * 64 }}" y="176" width="12" height="6" rx="1" fill="#0066FF"/>
+      {% endfor %}
+      <g data-callout-marker="f1"><circle cx="340" cy="108" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="340" y="112" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+      <g data-callout-marker="f2"><circle cx="340" cy="188" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="340" y="192" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+      <g data-callout-marker="f3"><circle cx="57" cy="140" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="57" y="144" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">3</text></g>
+    {% endif %}
+
+  {% elif layout in ['2u-12bay', '2u-24bay'] %}
+    <!-- 2U Rack Chassis -->
+    <rect x="44" y="88" width="592" height="104" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="44" y="88" width="26" height="104" fill="#1E293B"/>
+    <rect x="610" y="88" width="26" height="104" fill="#1E293B"/>
+    <circle cx="57" cy="112" r="3.5" fill="#0066FF"/>
+    {% if layout == '2u-12bay' %}
+      {% for col in range(4) %}
+        {% for row in range(3) %}
+          <rect x="{{ 84 + col * 129 }}" y="{{ 98 + row * 28 }}" width="121" height="23" rx="2.5" fill="{% if col == 3 %}#172A47{% else %}#1B283D{% endif %}" stroke="{% if col == 3 %}#2B62B8{% else %}#334155{% endif %}"/>
+          <rect x="{{ 90 + col * 129 }}" y="{{ 105 + row * 28 }}" width="8" height="9" rx="1" fill="#0066FF"/>
+        {% endfor %}
+      {% endfor %}
+      <g data-callout-marker="f1"><circle cx="57" cy="154" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="57" y="158" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+      <g data-callout-marker="f2"><circle cx="272" cy="138" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="272" y="142" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+      {% if server.diagram.front_callouts | length > 2 %}
+      <g data-callout-marker="f3"><circle cx="534" cy="138" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="534" y="142" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">3</text></g>
+      {% endif %}
+    {% else %}
+      <!-- 2U 24-bay -->
+      {% for col in range(12) %}
+        <rect x="{{ 84 + col * 42.5 }}" y="100" width="38" height="80" rx="2.5" fill="#172A47" stroke="#2B62B8"/>
+        <rect x="{{ 90 + col * 42.5 }}" y="108" width="26" height="6" rx="1" fill="#0066FF"/>
+        <rect x="{{ 90 + col * 42.5 }}" y="166" width="26" height="6" rx="1" fill="#334155"/>
+      {% endfor %}
+      <g data-callout-marker="f1"><circle cx="57" cy="148" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="57" y="152" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+      <g data-callout-marker="f2"><circle cx="340" cy="140" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="340" y="144" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+    {% endif %}
+
+  {% else %}
+    <!-- 1U Rack Chassis -->
+    <rect x="44" y="106" width="592" height="62" rx="5" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="44" y="106" width="28" height="62" fill="#1E293B"/>
+    <rect x="608" y="106" width="28" height="62" fill="#1E293B"/>
+    <circle cx="58" cy="128" r="3.5" fill="#0066FF"/>
+    {% set bay_count = 8 if layout == '1u-8bay' else 4 %}
+    {% set bay_w = 508 / bay_count %}
+    {% for i in range(bay_count) %}
+      <rect x="{{ 84 + i * bay_w }}" y="117" width="{{ bay_w - 6 }}" height="40" rx="2.5" fill="#1B283D" stroke="#334155"/>
+      <rect x="{{ 90 + i * bay_w }}" y="125" width="9" height="7" rx="1" fill="#0066FF"/>
+    {% endfor %}
+    <g data-callout-marker="f1"><circle cx="58" cy="150" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="58" y="154" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+    <g data-callout-marker="f2"><circle cx="310" cy="137" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="310" y="141" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+    <g data-callout-marker="f3"><circle cx="588" cy="137" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="588" y="141" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">3</text></g>
+  {% endif %}
+
+  <text x="24" y="246" fill="#64748B" font-family="ui-monospace, monospace" font-size="10">Click numbered callouts below or on diagram to inspect chassis components.</text>
+</svg>
+{% endmacro %}
+
+{% macro rear_chassis_svg(server) %}
+<svg class="diagram-frame" viewBox="0 0 680 260" role="img" aria-label="{{ server.name }} rear I/O diagram">
+  <rect x="0" y="0" width="680" height="260" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="24" y="28" fill="#475569" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1">REAR I/O VIEW · {{ server.form_factor | upper }} · {{ server.sku }}</text>
+
+  <!-- Chassis Rear Plate -->
+  <rect x="44" y="74" width="592" height="126" rx="6" fill="#162033" stroke="#334155" stroke-width="2"/>
+
+  <!-- PSU Modules Left -->
+  <rect x="64" y="92" width="112" height="40" rx="4" fill="#0B1320" stroke="#475569"/>
+  <rect x="78" y="103" width="22" height="16" rx="2" fill="#1E293B" stroke="#64748B"/>
+  <text x="114" y="116" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="10">PSU 1</text>
+
+  <rect x="64" y="142" width="112" height="40" rx="4" fill="#0B1320" stroke="#475569"/>
+  <rect x="78" y="153" width="22" height="16" rx="2" fill="#1E293B" stroke="#64748B"/>
+  <text x="114" y="166" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="10">PSU 2</text>
+
+  <!-- IPMI + Management Ports -->
+  <rect x="200" y="94" width="128" height="88" rx="4" fill="#0F172A" stroke="#334155"/>
+  <rect x="216" y="108" width="26" height="22" rx="2" fill="#0066FF"/>
+  <text x="250" y="123" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="10">IPMI</text>
+  <rect x="216" y="144" width="24" height="20" rx="2" fill="#334155"/>
+  <rect x="248" y="144" width="24" height="20" rx="2" fill="#334155"/>
+  <text x="280" y="158" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">USB/VGA</text>
+
+  <!-- High-Speed Networking OCP -->
+  <rect x="346" y="94" width="112" height="88" rx="4" fill="#0F172A" stroke="#2B62B8"/>
+  <rect x="362" y="116" width="34" height="18" rx="2" fill="#1E3A66" stroke="#3385FF"/>
+  <rect x="406" y="116" width="34" height="18" rx="2" fill="#1E3A66" stroke="#3385FF"/>
+  <text x="402" y="158" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5">10/25/100GbE</text>
+
+  <!-- PCIe Expansion Bays -->
+  <rect x="476" y="94" width="142" height="88" rx="4" fill="#0F172A" stroke="#334155"/>
+  {% for i in range(3) %}
+    <rect x="490" y="{{ 108 + i * 22 }}" width="114" height="14" rx="2" fill="#1E293B" stroke="#475569"/>
+  {% endfor %}
+  <text x="547" y="176" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">PCIe 5.0 Slots</text>
+
+  <!-- Markers linked to rear_callouts -->
+  <g data-callout-marker="r1"><circle cx="120" cy="86" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="120" y="90" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">1</text></g>
+  <g data-callout-marker="r2"><circle cx="264" cy="86" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="264" y="90" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">2</text></g>
+  <g data-callout-marker="r3"><circle cx="402" cy="86" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="402" y="90" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">3</text></g>
+  {% if server.diagram.rear_callouts | length > 3 %}
+  <g data-callout-marker="r4"><circle cx="547" cy="86" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="547" y="90" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">4</text></g>
+  {% endif %}
+  {% if server.diagram.rear_callouts | length > 4 %}
+  <g data-callout-marker="r5"><circle cx="590" cy="144" r="11" fill="#0B1320" stroke="#FFFFFF" stroke-width="2"/><text x="590" y="148" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">5</text></g>
+  {% endif %}
+
+  <text x="24" y="246" fill="#64748B" font-family="ui-monospace, monospace" font-size="10">Schematic rear layout (illustrative sample diagram; exact slot count varies by configuration).</text>
+</svg>
+{% endmacro %}

@@ -1,0 +1,49 @@
+{% macro render_product_card(s, show_featured=true) %}
+<article class="product-card">
+  <a href="/servers/{{ s.slug }}" class="product-card__media" aria-label="View {{ s.name }}">
+    <img src="{{ s.image }}" alt="{{ s.image_alt }}" loading="lazy" />
+    <div class="product-card__media-badges">
+      {% if show_featured and s.featured %}
+      <span class="badge badge-navy">Featured</span>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if s.stock_status == 'in_stock' %}
+      <span class="badge badge-stock"><span class="badge-dot"></span>In stock · {{ s.lead_time_days }}d</span>
+      {% else %}
+      <span class="badge badge-bto"><span class="badge-dot"></span>Build to order · {{ s.lead_time_days }}d</span>
+      {% endif %}
+    </div>
+  </a>
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      <span class="product-card__sku">{{ s.sku }}</span>
+      <span class="badge badge-neutral">{{ s.form_factor }}</span>
+    </div>
+    <h3 class="product-card__title"><a href="/servers/{{ s.slug }}">{{ s.name }}</a></h3>
+    <p class="product-card__tagline">{{ s.tagline }}</p>
+    <div class="spec-mini">
+      <div class="spec-mini__row"><span class="spec-mini__label">Processor</span><span class="spec-mini__value">{{ s.short_summary.processor }}</span></div>
+      <div class="spec-mini__row"><span class="spec-mini__label">Memory</span><span class="spec-mini__value">{{ s.short_summary.memory }}</span></div>
+      <div class="spec-mini__row"><span class="spec-mini__label">Storage</span><span class="spec-mini__value">{{ s.short_summary.storage }}</span></div>
+      <div class="spec-mini__row"><span class="spec-mini__label">Workload</span><span class="spec-mini__value">{{ s.short_summary.workload }}</span></div>
+    </div>
+    <div class="product-card__footer">
+      <div class="product-card__pricing">
+        {% if s.pricing_mode == 'quote' %}
+        <span class="price-figure price-figure--quote">Quote required</span>
+        {% else %}
+        <span class="price-figure">{{ s.price_display }}</span>
+        {% endif %}
+        <span class="price-caption">{{ s.price_note }}</span>
+      </div>
+      <div class="product-card__actions">
+        <a href="/servers/{{ s.slug }}" class="btn btn-dark btn-sm">Configure &amp; View</a>
+        <button type="button" class="compare-toggle" data-compare-toggle data-slug="{{ s.slug }}" data-name="{{ s.name }}" data-sku="{{ s.sku }}" aria-pressed="false">
+          <span data-compare-label>Compare</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</article>
+{% endmacro %}

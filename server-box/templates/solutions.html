@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}Solutions &amp; Hosting — Server Box{% endblock %}
+
+{% macro arch_svg(kind) %}
+{% if kind == 'virtualization' %}
+<svg viewBox="0 0 520 230" role="img" aria-label="3-node high-availability virtualization cluster diagram">
+  <rect x="0" y="0" width="520" height="230" rx="8" fill="#0B1320"/>
+  <!-- Redundant Switches -->
+  <rect x="52" y="26" width="190" height="32" rx="4" fill="#16243A" stroke="#3385FF"/>
+  <text x="147" y="46" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="10">SWITCH A · 25GbE SFP28</text>
+  <rect x="278" y="26" width="190" height="32" rx="4" fill="#16243A" stroke="#3385FF"/>
+  <text x="373" y="46" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="10">SWITCH B · 25GbE SFP28</text>
+  <!-- Links -->
+  {% for x in [98, 260, 422] %}
+    <line x1="{{ x }}" y1="92" x2="147" y2="58" stroke="#3385FF" stroke-width="1.3" stroke-opacity="0.7"/>
+    <line x1="{{ x }}" y1="92" x2="373" y2="58" stroke="#5B6B82" stroke-width="1.3" stroke-dasharray="4 3"/>
+  {% endfor %}
+  <!-- 3 Cluster Nodes -->
+  {% for label, x in [('NODE 01 · SB-R240', 30), ('NODE 02 · SB-R240', 192), ('NODE 03 · SB-R240', 354)] %}
+    <rect x="{{ x }}" y="92" width="136" height="84" rx="6" fill="#121E31" stroke="#2D4263"/>
+    <text x="{{ x + 68 }}" y="114" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">{{ label }}</text>
+    <rect x="{{ x + 12 }}" y="126" width="52" height="18" rx="3" fill="#0066FF" fill-opacity="0.28" stroke="#3385FF"/>
+    <text x="{{ x + 38 }}" y="138" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="8.5">VM / App</text>
+    <rect x="{{ x + 72 }}" y="126" width="52" height="18" rx="3" fill="#0066FF" fill-opacity="0.28" stroke="#3385FF"/>
+    <text x="{{ x + 98 }}" y="138" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="8.5">DB / K8s</text>
+    <rect x="{{ x + 12 }}" y="150" width="112" height="16" rx="3" fill="#1E2F4A"/>
+    <text x="{{ x + 68 }}" y="161" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">NVMe Shared Pool</text>
+  {% endfor %}
+  <rect x="30" y="190" width="460" height="24" rx="4" fill="#16243A" stroke="#22344F"/>
+  <text x="260" y="206" text-anchor="middle" fill="#9DB3CF" font-family="ui-monospace, monospace" font-size="9.5">ISOLATED 1GbE IPMI MANAGEMENT VLAN + A/B REDUNDANT PDUs</text>
+</svg>
+{% elif kind == 'ai' %}
+<svg viewBox="0 0 520 230" role="img" aria-label="Private AI inference architecture diagram">
+  <rect x="0" y="0" width="520" height="230" rx="8" fill="#0B1320"/>
+  <rect x="28" y="80" width="110" height="72" rx="6" fill="#121E31" stroke="#334155"/>
+  <text x="83" y="108" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">INTERNAL APPS</text>
+  <text x="83" y="126" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">RAG · API · Vision</text>
+  <line x1="138" y1="116" x2="180" y2="116" stroke="#3385FF" stroke-width="2"/>
+  <rect x="180" y="34" width="204" height="164" rx="8" fill="#121E31" stroke="#3385FF" stroke-width="1.5"/>
+  <text x="282" y="56" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SB-G420 INFERENCE (4U)</text>
+  {% for g in range(4) %}
+    <rect x="{{ 196 + (g % 2) * 90 }}" y="{{ 72 + (g // 2) * 44 }}" width="82" height="36" rx="4" fill="#0066FF" fill-opacity="0.22" stroke="#3385FF"/>
+    <text x="{{ 237 + (g % 2) * 90 }}" y="{{ 94 + (g // 2) * 44 }}" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9">GPU {{ g + 1 }} · 48GB</text>
+  {% endfor %}
+  <rect x="196" y="162" width="172" height="22" rx="3" fill="#1E2F4A"/>
+  <text x="282" y="177" text-anchor="middle" fill="#9DB3CF" font-family="ui-monospace, monospace" font-size="8.5">Dual EPYC · NVMe Checkpoints</text>
+  <line x1="384" y1="116" x2="416" y2="116" stroke="#5B6B82" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <rect x="416" y="64" width="80" height="104" rx="6" fill="#121E31" stroke="#334155"/>
+  <text x="456" y="102" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="700">VECTOR</text>
+  <text x="456" y="116" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="700">STORE</text>
+  <text x="456" y="138" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">SB-R240</text>
+</svg>
+{% elif kind == 'storage' %}
+<svg viewBox="0 0 520 230" role="img" aria-label="Enterprise ZFS storage architecture diagram">
+  <rect x="0" y="0" width="520" height="230" rx="8" fill="#0B1320"/>
+  <rect x="28" y="34" width="126" height="44" rx="5" fill="#121E31" stroke="#334155"/>
+  <text x="91" y="60" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9">SMB / NFS CLIENTS</text>
+  <rect x="28" y="94" width="126" height="44" rx="5" fill="#121E31" stroke="#334155"/>
+  <text x="91" y="120" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9">VMWARE / PROXMOX</text>
+  <rect x="28" y="154" width="126" height="44" rx="5" fill="#121E31" stroke="#334155"/>
+  <text x="91" y="180" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9">S3 OBJECT APPS</text>
+  <line x1="154" y1="56" x2="200" y2="116" stroke="#3385FF" stroke-width="1.5"/>
+  <line x1="154" y1="116" x2="200" y2="116" stroke="#3385FF" stroke-width="1.5"/>
+  <line x1="154" y1="176" x2="200" y2="116" stroke="#3385FF" stroke-width="1.5"/>
+  <rect x="200" y="34" width="292" height="164" rx="8" fill="#121E31" stroke="#3385FF" stroke-width="1.5"/>
+  <text x="346" y="56" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SB-S424 VAULT (4U · 24-BAY ZFS / CEPH)</text>
+  <rect x="220" y="72" width="120" height="46" rx="4" fill="#0066FF" fill-opacity="0.22" stroke="#3385FF"/>
+  <text x="280" y="92" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9">NVMe SLOG / L2ARC</text>
+  <text x="280" y="106" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8">Write &amp; Read Cache</text>
+  <rect x="352" y="72" width="120" height="46" rx="4" fill="#16243A" stroke="#475569"/>
+  <text x="412" y="92" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9">IT-Mode HBA</text>
+  <text x="412" y="106" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">Direct Disk Access</text>
+  <rect x="220" y="132" width="252" height="50" rx="4" fill="#1B283D" stroke="#334155"/>
+  <text x="346" y="154" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9.5">24 × 3.5" SAS / SATA RAIDZ2 POOL</text>
+  <text x="346" y="169" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">Up to 528 TB raw · ECC DDR5 scrubs</text>
+</svg>
+{% elif kind == 'backup' %}
+<svg viewBox="0 0 520 230" role="img" aria-label="3-2-1 backup and off-site replication diagram">
+  <rect x="0" y="0" width="520" height="230" rx="8" fill="#0B1320"/>
+  <rect x="24" y="68" width="126" height="94" rx="6" fill="#121E31" stroke="#334155"/>
+  <text x="87" y="96" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">1. PRODUCTION</text>
+  <text x="87" y="114" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">VMs · ERP · Files</text>
+  <text x="87" y="138" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8">SB-R240 Flex</text>
+  <line x1="150" y1="115" x2="196" y2="115" stroke="#3385FF" stroke-width="2"/>
+  <text x="173" y="106" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="7.5">10GbE</text>
+  <rect x="196" y="54" width="132" height="122" rx="6" fill="#121E31" stroke="#3385FF" stroke-width="1.5"/>
+  <text x="262" y="82" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">2. LOCAL REPO</text>
+  <text x="262" y="102" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="8.5">Immutable Copy</text>
+  <text x="262" y="118" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">Air-gapped VLAN</text>
+  <text x="262" y="152" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">SB-B212 Archive</text>
+  <line x1="328" y1="115" x2="374" y2="115" stroke="#3385FF" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="351" y="106" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="7.5">TLS VPN</text>
+  <rect x="374" y="54" width="122" height="122" rx="6" fill="#121E31" stroke="#2D4263"/>
+  <text x="435" y="82" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">3. OFF-SITE DR</text>
+  <text x="435" y="102" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="8.5">Server Box Colo</text>
+  <text x="435" y="118" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">Encrypted sync</text>
+  <text x="435" y="152" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">Nightly Verify</text>
+</svg>
+{% else %}
+<svg viewBox="0 0 520 230" role="img" aria-label="Business application office to HQ architecture diagram">
+  <rect x="0" y="0" width="520" height="230" rx="8" fill="#0B1320"/>
+  <rect x="30" y="54" width="136" height="122" rx="6" fill="#121E31" stroke="#334155"/>
+  <text x="98" y="82" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">QUIET OFFICE</text>
+  <text x="98" y="106" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9">SB-T100 Studio</text>
+  <text x="98" y="124" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">28 dBA Tower</text>
+  <text x="98" y="144" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">CAD · Accounting</text>
+  <rect x="192" y="54" width="136" height="122" rx="6" fill="#121E31" stroke="#3385FF" stroke-width="1.5"/>
+  <text x="260" y="82" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">BRANCH RACK</text>
+  <text x="260" y="106" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9">SB-R110 Edge</text>
+  <text x="260" y="124" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">1U Short-Depth</text>
+  <text x="260" y="144" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">AD · DNS · Web</text>
+  <rect x="354" y="54" width="136" height="122" rx="6" fill="#121E31" stroke="#2D4263"/>
+  <text x="422" y="82" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">HQ CORE ERP</text>
+  <text x="422" y="106" text-anchor="middle" fill="#DCEAFF" font-family="ui-monospace, monospace" font-size="9">SB-R240 Flex</text>
+  <text x="422" y="124" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">2U Dual-Socket</text>
+  <text x="422" y="144" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">SQL · CRM · VDI</text>
+  <line x1="166" y1="115" x2="192" y2="115" stroke="#5B6B82" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="328" y1="115" x2="354" y2="115" stroke="#5B6B82" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">Solutions</span>
+    </nav>
+    <h1 class="page-header__title">Reference Architectures &amp; Hosting</h1>
+    <p class="page-header__lead">
+      Practical hardware setups for virtualization, AI inference, storage, backup, and core business applications—plus colocation and managed bare-metal hosting when you prefer not to run a server closet.
+    </p>
+    <div class="flex-row flex-wrap" style="margin-top:1.5rem;gap:0.5rem;">
+      {% for sol in solutions %}
+      <a href="#{{ sol.id }}" class="btn btn-ghost-dark btn-sm">{{ sol.title.split(' &')[0] }}</a>
+      {% endfor %}
+      <a href="#hosting" class="btn btn-primary btn-sm">Colocation &amp; Hosting</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    {% for sol in solutions %}
+    <article id="{{ sol.id }}" class="solution-band {% if loop.index is even %}solution-band--reverse{% endif %}">
+      <div class="stack-4">
+        <div class="eyebrow" style="margin-bottom:0;">{{ sol.eyebrow }}</div>
+        <h2 style="font-size:clamp(1.5rem, 2.6vw, 2.05rem);">{{ sol.title }}</h2>
+        <p style="color:var(--slate-600);line-height:1.65;">{{ sol.summary }}</p>
+        <div class="card-subtle" style="padding:1rem 1.25rem;">
+          <strong class="text-xs mono" style="text-transform:uppercase;letter-spacing:0.06em;color:var(--navy-900);display:block;margin-bottom:0.3rem;">When dedicated hardware fits best</strong>
+          <p class="text-sm" style="color:var(--slate-600);">{{ sol.when_onprem }}</p>
+        </div>
+
+        <div class="tier-list">
+          {% for tier in sol.tiers %}
+          <div class="tier-row">
+            <strong style="color:var(--navy-900);">{{ tier.tier }}</strong>
+            <div>
+              <div style="font-weight:500;color:var(--slate-900);">{{ tier.setup }}</div>
+              <div class="text-xs text-muted">{{ tier.capacity }}</div>
+            </div>
+            <span class="mono text-xs font-semibold" style="color:var(--accent-700);white-space:nowrap;">{{ tier.est }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="flex-row flex-wrap" style="gap:0.65rem;padding-top:0.5rem;">
+          {% for slug in sol.recommended_slugs %}
+            {% set srv = servers_by_slug.get(slug) %}
+            {% if srv %}
+            <a href="/servers/{{ srv.slug }}" class="btn btn-secondary btn-sm">Configure {{ srv.name }}</a>
+            {% endif %}
+          {% endfor %}
+          <a href="/contact?intent=sales&note={{ ('Architecture review for ' ~ sol.title) | urlencode }}" class="btn btn-dark btn-sm">Request architecture review</a>
+        </div>
+      </div>
+
+      <div class="solution-band__visual stack-4">
+        <div class="arch-card">
+          <div class="arch-card__caption">
+            <span>Reference Topology</span>
+            <span>Illustrative Blueprint</span>
+          </div>
+          {{ arch_svg(sol.diagram_type) }}
+        </div>
+        <div class="flex-row flex-wrap" style="gap:0.5rem;">
+          <span class="text-xs text-muted font-semibold">Key terms:</span>
+          {% for term in sol.glossary_terms %}
+          <button type="button" class="badge badge-neutral" style="cursor:pointer;" data-glossary-term="{{ term }}">{{ term }} ?</button>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Hosting & Colocation Section -->
+<section id="hosting" class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-stack">
+        <div class="eyebrow">Infrastructure Services</div>
+        <h2 class="section-title">Colocation &amp; Managed Bare-Metal Hosting</h2>
+        <p class="section-subtitle">
+          Own the hardware outright and let Server Box operate the rack, redundant power, network handoffs, and proactive hardware replacement. All pricing below is sample monthly estimates.
+        </p>
+      </div>
+      <a href="/contact?intent=colocation" class="btn btn-primary">Request colo quote</a>
+    </div>
+
+    <div class="grid grid-3">
+      {% for tier in hosting_tiers %}
+      <article class="card" style="display:flex;flex-direction:column;">
+        <h3 style="font-size:1.25rem;margin-bottom:0.35rem;">{{ tier.name }}</h3>
+        <div class="price-figure" style="font-size:1.45rem;color:var(--accent-700);">{{ tier.monthly }}</div>
+        <div class="text-xs text-muted" style="margin-bottom:1rem;">{{ tier.monthly_detail }}</div>
+        <p class="text-sm" style="color:var(--slate-600);margin-bottom:1.25rem;line-height:1.58;">{{ tier.summary }}</p>
+        <ul class="stack-2" style="flex:1;margin-bottom:1.5rem;">
+          {% for inc in tier.includes %}
+          <li style="display:flex;gap:0.5rem;font-size:0.85rem;color:var(--slate-700);">
+            <span style="color:var(--accent-600);flex-shrink:0;">{{ icon('check', 15) }}</span>
+            <span>{{ inc }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a href="/contact?intent=colocation&note={{ ('Interested in ' ~ tier.name) | urlencode }}" class="btn btn-secondary btn-block">Ask about {{ tier.name.split(' ')[0] }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
